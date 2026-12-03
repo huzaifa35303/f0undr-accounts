@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 const STORAGE_KEY = 'f0undr_accounts_cookie_notice_v1';
 const EVENT_NAME = 'f0undr-cookie-notice-change';
+let memoryAcknowledged = false;
 
 function subscribe(onStoreChange: () => void) {
   window.addEventListener('storage', onStoreChange);
@@ -16,10 +17,11 @@ function subscribe(onStoreChange: () => void) {
 }
 
 function getSnapshot(): boolean {
+  if (memoryAcknowledged) return false;
   try {
     return !localStorage.getItem(STORAGE_KEY);
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -31,6 +33,7 @@ export function CookieConsent() {
   const visible = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const acknowledge = useCallback(() => {
+    memoryAcknowledged = true;
     try {
       localStorage.setItem(STORAGE_KEY, 'acknowledged');
     } catch {
