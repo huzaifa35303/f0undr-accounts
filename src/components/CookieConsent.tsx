@@ -1,0 +1,68 @@
+'use client';
+
+import { useCallback, useSyncExternalStore } from 'react';
+import Link from 'next/link';
+
+const STORAGE_KEY = 'f0undr_accounts_cookie_notice_v1';
+const EVENT_NAME = 'f0undr-cookie-notice-change';
+
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener('storage', onStoreChange);
+  window.addEventListener(EVENT_NAME, onStoreChange);
+  return () => {
+    window.removeEventListener('storage', onStoreChange);
+    window.removeEventListener(EVENT_NAME, onStoreChange);
+  };
+}
+
+function getSnapshot(): boolean {
+  try {
+    return !localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return false;
+  }
+}
+
+function getServerSnapshot(): boolean {
+  return false;
+}
+
+export function CookieConsent() {
+  const visible = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  const acknowledge = useCallback(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, 'acknowledged');
+    } catch {
+    }
+    window.dispatchEvent(new Event(EVENT_NAME));
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <div
+      role="region"
+      aria-label="Cookie notice"
+      className="fixed bottom-4 right-4 left-4 z-40 mx-auto max-w-md sm:left-auto"
+    >
+      <div className="glass-surface rounded-2xl p-4 shadow-xl space-y-3">
+        <p className="text-xs leading-relaxed text-text-secondary">
+          f0undr Accounts uses strictly necessary cookies for sign-in and session security. No ad or tracking cookies are used.{' '}
+          <Link href="/cookie-policy" className="text-accent hover:underline">
+            Cookie Policy
+          </Link>
+        </p>
+        <div className="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={acknowledge}
+            className="rounded-lg border border-border-strong bg-bg-subtle px-3.5 py-1.5 text-xs font-medium text-text-primary hover:bg-bg-hover transition-standard"
+          >
+            Got it
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
