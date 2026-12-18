@@ -29,11 +29,11 @@ export default async function ReportsPage() {
       <Navbar userEmail={user.email} isAdmin={profile?.role === 'admin'} />
       <main className="mx-auto w-full max-w-container flex-1 px-4 py-10 sm:px-6 space-y-6">
         <div className="space-y-1">
-          <h1 className="text-3xl font-semibold tracking-tight text-text-primary">
+          <h1 className="text-3xl font-medium tracking-tight text-text-primary">
             Safety &amp; Reports
           </h1>
           <p className="text-sm text-text-secondary">
-            Report bugs, security vulnerabilities, or account issues directly to f0undr Admins.
+            Report bugs, security vulnerabilities, or account issues to f0undr Admins
           </p>
         </div>
 

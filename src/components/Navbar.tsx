@@ -22,65 +22,68 @@ export function Navbar({ userEmail, isAdmin }: NavbarProps) {
   }
 
   const navLinkClass = (active: boolean) =>
-    `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition-standard ${
+    `inline-flex h-8 items-center gap-2 rounded-lg px-2.5 text-sm transition-standard ${
       active
-        ? 'bg-accent-subtle text-accent border border-accent/40'
-        : 'text-text-secondary hover:text-text-primary hover:bg-bg-hover border border-transparent'
+        ? 'bg-bg-hover text-text-primary border border-border-strong'
+        : 'text-text-secondary hover:text-text-primary hover:bg-bg-subtle border border-transparent'
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border-subtle bg-bg/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-container items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-border-subtle bg-bg/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-14 max-w-container items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href={userEmail ? '/profile' : '/'}
           className="inline-flex items-center gap-2.5 text-text-primary hover:opacity-90 transition-standard"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-accent/40 bg-accent-subtle text-accent font-mono text-sm font-semibold">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-accent/30 bg-accent-subtle text-accent font-mono text-xs font-medium">
             f0
           </span>
-          <span className="text-base font-semibold tracking-tight">
+          <span className="text-[15px] font-medium tracking-tight">
             f0undr <span className="text-text-secondary font-normal">Accounts</span>
           </span>
         </Link>
 
-        <nav className="flex items-center gap-1.5 sm:gap-2" aria-label="Account navigation">
+        <nav className="flex items-center gap-1 sm:gap-2" aria-label="Account navigation">
           {userEmail ? (
             <>
               <Link href="/profile" className={navLinkClass(pathname === '/profile')}>
-                <User className="h-4 w-4" aria-hidden="true" />
+                <User size={16} strokeWidth={1.5} aria-hidden="true" />
                 <span className="hidden sm:inline">Profile</span>
               </Link>
               <Link href="/reports" className={navLinkClass(pathname === '/reports')}>
-                <Flag className="h-4 w-4" aria-hidden="true" />
+                <Flag size={16} strokeWidth={1.5} aria-hidden="true" />
                 <span className="hidden sm:inline">Reports</span>
               </Link>
               <Link href="/oauth/demo" className={navLinkClass(pathname.startsWith('/oauth'))}>
-                <LockKeyhole className="h-4 w-4" aria-hidden="true" />
+                <LockKeyhole size={16} strokeWidth={1.5} aria-hidden="true" />
                 <span className="hidden md:inline">OAuth SDK</span>
               </Link>
               {isAdmin && (
                 <Link href="/admin" className={navLinkClass(pathname.startsWith('/admin'))}>
-                  <Shield className="h-4 w-4" aria-hidden="true" />
+                  <Shield size={16} strokeWidth={1.5} aria-hidden="true" />
                   <span>Admin</span>
                 </Link>
               )}
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle px-3 py-1.5 text-sm text-text-secondary hover:border-border-strong hover:text-text-primary transition-standard"
+                className="inline-flex h-8 items-center gap-2 rounded-lg border border-border-subtle px-2.5 text-sm text-text-secondary hover:border-border-strong hover:text-text-primary active:scale-[0.985] transition-standard"
               >
-                <LogOut className="h-4 w-4" aria-hidden="true" />
+                <LogOut size={16} strokeWidth={1.5} aria-hidden="true" />
                 <span className="hidden sm:inline">Sign out</span>
               </button>
             </>
           ) : (
             <>
-              <Link href="/login" className={navLinkClass(pathname === '/login')}>
+              <Link
+                href="/login"
+                className="inline-flex h-8 items-center px-3 text-sm text-text-secondary hover:text-text-primary transition-standard"
+              >
                 Log in
               </Link>
               <Link
                 href="/signup"
-                className="inline-flex items-center rounded-lg bg-accent px-3.5 py-1.5 text-sm font-semibold text-bg hover:opacity-90 transition-standard"
+                className="btn-primary inline-flex h-8 items-center rounded-lg px-3.5 text-sm font-medium transition-standard"
               >
                 Create account
               </Link>

@@ -61,7 +61,7 @@ export function TwoStepMfaCard({
       });
 
       if (enrollErr || !data) {
-        setError(enrollErr?.message || 'Could not start authenticator enrollment.');
+        setError(enrollErr?.message || 'Could not start authenticator enrollment');
         setLoading(false);
         return;
       }
@@ -71,7 +71,7 @@ export function TwoStepMfaCard({
       setSecret(data.totp.secret);
       setEnrolling(true);
     } catch {
-      setError('Failed to start two-step enrollment.');
+      setError('Failed to start two-step enrollment');
     } finally {
       setLoading(false);
     }
@@ -102,9 +102,9 @@ export function TwoStepMfaCard({
       setSecret(null);
       setVerifyCode('');
       await refreshFactors();
-      setStatus('Two-step login is now active on your f0undr Account.');
+      setStatus('Two-step login is now active');
     } catch {
-      setError('Could not verify authenticator code.');
+      setError('Could not verify authenticator code');
     } finally {
       setLoading(false);
     }
@@ -147,10 +147,10 @@ export function TwoStepMfaCard({
       } else {
         setPendingRemoveFactorId(null);
         await refreshFactors();
-        setStatus('Authenticator removed.');
+        setStatus('Authenticator removed');
       }
     } catch {
-      setError('Failed to remove authenticator.');
+      setError('Failed to remove authenticator');
     } finally {
       setLoading(false);
     }
@@ -170,7 +170,7 @@ export function TwoStepMfaCard({
       });
 
       if (verifyErr) {
-        setError('Invalid 6-digit authenticator code.');
+        setError('Invalid 6-digit authenticator code');
         setLoading(false);
         return;
       }
@@ -185,10 +185,10 @@ export function TwoStepMfaCard({
         setPendingRemoveFactorId(null);
         setRemoveCode('');
         await refreshFactors();
-        setStatus('Authenticator removed.');
+        setStatus('Authenticator removed');
       }
     } catch {
-      setError('Failed to verify and remove authenticator.');
+      setError('Failed to verify and remove authenticator');
     } finally {
       setLoading(false);
     }
@@ -212,24 +212,24 @@ export function TwoStepMfaCard({
     <section className="glass-surface rounded-2xl p-6 space-y-5" aria-labelledby="mfa-heading">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-bg-subtle text-accent">
-            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-bg text-text-secondary">
+            <ShieldCheck size={16} strokeWidth={1.5} aria-hidden="true" />
           </div>
           <div>
-            <h2 id="mfa-heading" className="text-lg font-semibold text-text-primary">
+            <h2 id="mfa-heading" className="text-lg font-medium text-text-primary">
               Two-step login (Authenticator app)
             </h2>
             <p className="text-sm text-text-secondary">
-              Require a 6-digit TOTP code from Google Authenticator, 1Password, or Authy at sign-in.
+              Require a 6-digit TOTP code at sign-in
             </p>
           </div>
         </div>
 
         <span
-          className={`rounded-full px-3 py-1 text-xs font-medium ${
+          className={`rounded-md border px-2.5 py-0.5 text-xs font-medium ${
             verifiedFactors.length > 0
-              ? 'bg-success-subtle text-success border border-success/30'
-              : 'bg-bg-subtle text-text-secondary border border-border-subtle'
+              ? 'bg-success-subtle text-success border-success/30'
+              : 'bg-bg text-text-muted border-border-subtle'
           }`}
         >
           {verifiedFactors.length > 0 ? 'Enabled' : 'Off'}
@@ -241,12 +241,12 @@ export function TwoStepMfaCard({
           {verifiedFactors.map((factor) => (
             <li
               key={factor.id}
-              className="rounded-xl border border-border-subtle bg-bg-subtle px-4 py-3 space-y-3"
+              className="rounded-lg border border-border-subtle bg-bg px-4 py-3 space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-medium text-text-primary">{factor.friendlyName}</p>
-                  <p className="text-xs text-text-muted">
+                  <p className="text-xs text-text-muted tabular-nums">
                     Added {new Date(factor.createdAt).toLocaleDateString()}
                   </p>
                 </div>
@@ -254,9 +254,9 @@ export function TwoStepMfaCard({
                   type="button"
                   onClick={() => handleRemoveFactor(factor.id)}
                   disabled={loading}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle px-3 py-1.5 text-xs text-text-secondary hover:border-danger/40 hover:text-danger transition-standard"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle px-3 text-xs text-text-secondary hover:border-danger/40 hover:text-danger transition-standard"
                 >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Trash2 size={14} strokeWidth={1.5} aria-hidden="true" />
                   <span>Remove</span>
                 </button>
               </div>
@@ -279,13 +279,13 @@ export function TwoStepMfaCard({
                       value={removeCode}
                       onChange={(e) => setRemoveCode(e.target.value.replace(/\D/g, ''))}
                       placeholder="123456"
-                      className="w-36 rounded-xl border border-border-strong bg-bg px-3 py-1.5 font-mono text-sm text-text-primary focus:border-accent"
+                      className="h-9 w-36 rounded-lg border border-border-strong bg-bg-subtle px-3 font-mono text-sm tabular-nums text-text-primary focus:border-accent"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={loading || removeCode.length !== 6}
-                    className="rounded-xl border border-danger/50 bg-danger-subtle px-3.5 py-1.5 text-xs font-semibold text-danger hover:bg-danger/20 disabled:opacity-40 transition-standard"
+                    className="h-9 rounded-lg border border-danger/50 bg-danger-subtle px-3.5 text-xs font-medium text-danger hover:bg-danger/20 disabled:opacity-40 transition-standard"
                   >
                     {loading ? 'Removing...' : 'Confirm remove'}
                   </button>
@@ -295,7 +295,7 @@ export function TwoStepMfaCard({
                       setPendingRemoveFactorId(null);
                       setRemoveCode('');
                     }}
-                    className="rounded-xl border border-border-subtle px-3 py-1.5 text-xs text-text-secondary hover:text-text-primary"
+                    className="h-9 rounded-lg border border-border-subtle px-3 text-xs text-text-secondary hover:text-text-primary"
                   >
                     Cancel
                   </button>
@@ -318,42 +318,42 @@ export function TwoStepMfaCard({
               maxLength={40}
               value={friendlyName}
               onChange={(e) => setFriendlyName(e.target.value)}
-              placeholder="e.g. Pixel 9 Authenticator"
-              className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2 text-sm text-text-primary focus:border-accent"
+              placeholder="Pixel 9 Authenticator"
+              className="h-9 w-full rounded-lg border border-border-strong bg-bg px-3.5 text-sm text-text-primary focus:border-accent"
             />
           </div>
           <button
             type="button"
             onClick={handleStartEnroll}
             disabled={loading}
-            className="rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-50 transition-standard"
+            className="btn-primary h-9 rounded-lg px-4 text-sm font-medium disabled:opacity-50 transition-standard"
           >
             {loading ? 'Generating QR...' : 'Set up authenticator app'}
           </button>
         </div>
       ) : (
-        <form onSubmit={handleVerifyEnrollment} className="space-y-4 rounded-xl border border-border-strong bg-bg-subtle p-4">
+        <form onSubmit={handleVerifyEnrollment} className="space-y-4 rounded-xl border border-border-strong bg-bg p-4">
           <div className="grid gap-5 sm:grid-cols-[160px_minmax(0,1fr)] items-center">
             {qrDataUri && (
-              <div className="mx-auto rounded-xl bg-white p-2.5">
+              <div className="mx-auto rounded-lg bg-white p-2.5">
                 <img src={qrDataUri} alt="Authenticator QR code" className="h-36 w-36" />
               </div>
             )}
             <div className="space-y-3">
-              <p className="text-sm text-text-primary font-medium">
+              <p className="text-sm font-medium text-text-primary">
                 1. Scan this QR code in your authenticator app
               </p>
               {secret && (
                 <div className="flex items-center gap-2">
-                  <code className="flex-1 truncate rounded-lg border border-border-subtle bg-bg px-3 py-1.5 font-mono text-xs text-text-secondary">
+                  <code className="flex-1 truncate rounded-lg border border-border-subtle bg-bg-subtle px-3 py-1.5 font-mono text-xs text-text-secondary">
                     {secret}
                   </code>
                   <button
                     type="button"
                     onClick={copySecret}
-                    className="inline-flex items-center gap-1 rounded-lg border border-border-strong px-2.5 py-1.5 text-xs text-text-primary hover:bg-bg-hover"
+                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-border-strong px-2.5 text-xs text-text-primary hover:bg-bg-hover"
                   >
-                    {copied ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copied ? <Check size={14} strokeWidth={1.5} className="text-success" /> : <Copy size={14} strokeWidth={1.5} />}
                     <span>{copied ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
@@ -373,19 +373,19 @@ export function TwoStepMfaCard({
                     value={verifyCode}
                     onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, ''))}
                     placeholder="123456"
-                    className="w-36 rounded-xl border border-border-strong bg-bg px-3.5 py-2 font-mono text-sm text-text-primary focus:border-accent"
+                    className="h-9 w-36 rounded-lg border border-border-strong bg-bg-subtle px-3.5 font-mono text-sm tabular-nums text-text-primary focus:border-accent"
                   />
                   <button
                     type="submit"
                     disabled={loading || verifyCode.length !== 6}
-                    className="rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-50 transition-standard"
+                    className="btn-primary h-9 rounded-lg px-4 text-sm font-medium disabled:opacity-50 transition-standard"
                   >
                     {loading ? 'Verifying...' : 'Activate'}
                   </button>
                   <button
                     type="button"
                     onClick={handleCancelEnroll}
-                    className="rounded-xl border border-border-subtle px-3 py-2 text-xs text-text-secondary hover:text-text-primary"
+                    className="h-9 rounded-lg border border-border-subtle px-3 text-xs text-text-secondary hover:text-text-primary"
                   >
                     Cancel
                   </button>

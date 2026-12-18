@@ -30,14 +30,14 @@ export default async function AdminPage() {
         <Navbar userEmail={user.email} isAdmin={false} />
         <main className="mx-auto flex w-full max-w-md flex-1 items-center justify-center px-4">
           <div className="glass-surface rounded-2xl p-6 text-center space-y-4">
-            <ShieldAlert className="mx-auto h-10 w-10 text-danger" aria-hidden="true" />
-            <h1 className="text-xl font-semibold text-text-primary">Admin access required</h1>
+            <ShieldAlert size={24} strokeWidth={1.5} className="mx-auto text-danger" aria-hidden="true" />
+            <h1 className="text-xl font-medium text-text-primary">Admin access required</h1>
             <p className="text-sm text-text-secondary">
-              Your account does not have the <code className="font-mono text-text-primary">admin</code> role.
+              Your account does not have the <code className="font-mono text-text-primary">admin</code> role
             </p>
             <Link
               href="/profile"
-              className="inline-block rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-bg"
+              className="btn-primary inline-flex h-9 items-center rounded-lg px-4 text-sm font-medium transition-standard"
             >
               Return to profile
             </Link>
@@ -54,11 +54,11 @@ export default async function AdminPage() {
       <Navbar userEmail={user.email} isAdmin />
       <main className="mx-auto w-full max-w-container flex-1 px-4 py-10 sm:px-6 space-y-6">
         <div className="space-y-1">
-          <h1 className="text-3xl font-semibold tracking-tight text-text-primary">
+          <h1 className="text-3xl font-medium tracking-tight text-text-primary">
             f0undr Admin Dashboard
           </h1>
           <p className="text-sm text-text-secondary">
-            Monitor account growth, security adoption, and user reports. Passwords are never visible.
+            Account growth, security adoption, and user reports. Passwords are never visible.
           </p>
         </div>
 

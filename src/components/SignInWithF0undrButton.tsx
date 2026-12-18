@@ -25,7 +25,7 @@ export function SignInWithF0undrButton({
       await startF0undrOAuthLogin(config);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Could not launch Sign in with f0undr.'
+        err instanceof Error ? err.message : 'Could not launch Sign in with f0undr'
       );
       setLoading(false);
     }
@@ -37,9 +37,9 @@ export function SignInWithF0undrButton({
         type="button"
         onClick={handleClick}
         disabled={loading}
-        className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-accent/50 bg-accent-subtle px-5 py-2.5 text-sm font-semibold text-text-primary hover:bg-accent/20 disabled:opacity-50 transition-standard"
+        className="btn-primary inline-flex h-10 items-center justify-center gap-2.5 rounded-lg px-4 text-sm font-medium disabled:opacity-50 transition-standard"
       >
-        <span className="flex h-5 w-5 items-center justify-center rounded-md bg-accent text-bg font-mono text-xs font-semibold">
+        <span className="flex h-5 w-5 items-center justify-center rounded bg-bg text-accent font-mono text-[11px] font-medium">
           f0
         </span>
         <span>{loading ? 'Opening f0undr Accounts...' : label}</span>

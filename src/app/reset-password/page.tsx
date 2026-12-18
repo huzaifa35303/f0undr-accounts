@@ -56,13 +56,13 @@ export default function ResetPasswordPage() {
     setMessage(null);
 
     if (password !== confirm) {
-      setError('Passwords do not match.');
+      setError('Passwords do not match');
       return;
     }
 
     const strength = validatePasswordStrength(password);
     if (!strength.valid) {
-      setError(strength.reason || 'Choose a stronger password.');
+      setError(strength.reason || 'Choose a stronger password');
       return;
     }
 
@@ -79,7 +79,7 @@ export default function ResetPasswordPage() {
             code: totpCode.trim(),
           });
           if (mfaErr) {
-            setError('Invalid authenticator code.');
+            setError('Invalid authenticator code');
             setLoading(false);
             return;
           }
@@ -94,13 +94,13 @@ export default function ResetPasswordPage() {
         return;
       }
 
-      setMessage('Your f0undr password has been updated. Redirecting...');
+      setMessage('Your f0undr password has been updated');
       setTimeout(() => {
         router.push('/profile');
         router.refresh();
       }, 1200);
     } catch {
-      setError('Failed to update password.');
+      setError('Failed to update password');
       setLoading(false);
     }
   }
@@ -114,23 +114,27 @@ export default function ResetPasswordPage() {
             <p className="text-sm text-text-secondary">Checking recovery session...</p>
           ) : hasSession === false ? (
             <div className="space-y-4">
-              <h1 className="text-2xl font-semibold text-text-primary">Recovery link required</h1>
-              <p className="text-sm text-text-secondary">
+              <h1 className="text-2xl font-medium tracking-tight text-text-primary">
+                Recovery link required
+              </h1>
+              <p className="text-sm leading-relaxed text-text-secondary">
                 Your password reset session is missing or expired. Request a fresh recovery link to continue.
               </p>
               <Link
                 href="/forgot-password"
-                className="inline-block rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-bg hover:opacity-90 transition-standard"
+                className="btn-primary inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium transition-standard"
               >
                 Request reset link
               </Link>
             </div>
           ) : (
             <>
-              <div className="space-y-1.5">
-                <h1 className="text-2xl font-semibold text-text-primary">Choose a new f0undr password</h1>
+              <div className="space-y-1">
+                <h1 className="text-2xl font-medium tracking-tight text-text-primary">
+                  Choose a new f0undr password
+                </h1>
                 <p className="text-sm text-text-secondary">
-                  Use at least 10 characters with upper/lowercase letters and a number.
+                  10+ characters with upper/lowercase letters and a number
                 </p>
               </div>
 
@@ -138,7 +142,7 @@ export default function ResetPasswordPage() {
                 {needsMfa && (
                   <div className="space-y-1.5">
                     <label htmlFor="mfa-code" className="block text-sm font-medium text-text-primary">
-                      Authenticator app code (required before changing password)
+                      Authenticator code
                     </label>
                     <input
                       id="mfa-code"
@@ -148,8 +152,8 @@ export default function ResetPasswordPage() {
                       required
                       value={totpCode}
                       onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, ''))}
-                      placeholder="6-digit code"
-                      className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 font-mono text-sm text-text-primary focus:border-accent"
+                      placeholder="123456"
+                      className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 font-mono text-sm tabular-nums text-text-primary focus:border-accent"
                     />
                   </div>
                 )}
@@ -166,7 +170,8 @@ export default function ResetPasswordPage() {
                     minLength={10}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 text-sm text-text-primary focus:border-accent"
+                    placeholder="10+ characters"
+                    className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 text-sm text-text-primary focus:border-accent"
                   />
                 </div>
 
@@ -182,17 +187,18 @@ export default function ResetPasswordPage() {
                     minLength={10}
                     value={confirm}
                     onChange={(e) => setConfirm(e.target.value)}
-                    className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 text-sm text-text-primary focus:border-accent"
+                    placeholder="Repeat password"
+                    className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 text-sm text-text-primary focus:border-accent"
                   />
                 </div>
 
                 {message && (
-                  <p className="rounded-xl border border-success/40 bg-success-subtle px-3.5 py-2.5 text-sm text-success">
+                  <p className="rounded-lg border border-success/40 bg-success-subtle px-3.5 py-2.5 text-sm text-success">
                     {message}
                   </p>
                 )}
                 {error && (
-                  <p className="rounded-xl border border-danger/40 bg-danger-subtle px-3.5 py-2.5 text-sm text-danger" role="alert">
+                  <p className="rounded-lg border border-danger/40 bg-danger-subtle px-3.5 py-2.5 text-sm text-danger" role="alert">
                     {error}
                   </p>
                 )}
@@ -200,7 +206,7 @@ export default function ResetPasswordPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-50 transition-standard"
+                  className="btn-primary h-10 w-full rounded-lg px-4 text-sm font-medium disabled:opacity-50 transition-standard"
                 >
                   {loading ? 'Updating...' : 'Save new password'}
                 </button>

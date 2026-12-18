@@ -21,7 +21,7 @@ const STATUS_BADGE: Record<string, string> = {
   open: 'bg-warning-subtle text-warning border-warning/30',
   investigating: 'bg-accent-subtle text-accent border-accent/30',
   resolved: 'bg-success-subtle text-success border-success/30',
-  dismissed: 'bg-bg-subtle text-text-muted border-border-subtle',
+  dismissed: 'bg-bg text-text-muted border-border-subtle',
 };
 
 export function ReportsClient({ initialReports }: ReportsClientProps) {
@@ -52,7 +52,7 @@ export function ReportsClient({ initialReports }: ReportsClientProps) {
       };
 
       if (!res.ok || !payload.report) {
-        setError(payload.error || 'Could not submit report.');
+        setError(payload.error || 'Could not submit report');
         setSubmitting(false);
         return;
       }
@@ -67,9 +67,9 @@ export function ReportsClient({ initialReports }: ReportsClientProps) {
       ]);
       setSubject('');
       setDescription('');
-      setStatusMsg('Report submitted to the f0undr team.');
+      setStatusMsg('Report submitted');
     } catch {
-      setError('Failed to submit report.');
+      setError('Failed to submit report');
     } finally {
       setSubmitting(false);
     }
@@ -79,15 +79,15 @@ export function ReportsClient({ initialReports }: ReportsClientProps) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <section className="glass-surface rounded-2xl p-6 space-y-5" aria-labelledby="submit-report-heading">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-bg-subtle text-accent">
-            <Flag className="h-5 w-5" aria-hidden="true" />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-bg text-text-secondary">
+            <Flag size={16} strokeWidth={1.5} aria-hidden="true" />
           </div>
           <div>
-            <h2 id="submit-report-heading" className="text-lg font-semibold text-text-primary">
+            <h2 id="submit-report-heading" className="text-lg font-medium text-text-primary">
               Submit a report
             </h2>
             <p className="text-sm text-text-secondary">
-              Flag security concerns, bugs, abuse, or account issues for review.
+              Flag security concerns, bugs, abuse, or account issues
             </p>
           </div>
         </div>
@@ -101,7 +101,7 @@ export function ReportsClient({ initialReports }: ReportsClientProps) {
               id="report-category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 text-sm text-text-primary focus:border-accent"
+              className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 text-sm text-text-primary focus:border-accent"
             >
               <option value="account_issue">Account issue</option>
               <option value="security">Security vulnerability</option>
@@ -123,8 +123,8 @@ export function ReportsClient({ initialReports }: ReportsClientProps) {
               maxLength={140}
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              placeholder="Short summary of the issue"
-              className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
+              placeholder="Short summary"
+              className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
             />
           </div>
 
@@ -140,8 +140,8 @@ export function ReportsClient({ initialReports }: ReportsClientProps) {
               maxLength={2000}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Describe what happened. Never include passwords."
-              className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
+              placeholder="Describe what happened without including passwords"
+              className="w-full rounded-lg border border-border-strong bg-bg px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
             />
           </div>
 
@@ -155,7 +155,7 @@ export function ReportsClient({ initialReports }: ReportsClientProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-50 transition-standard"
+            className="btn-primary h-10 rounded-lg px-4 text-sm font-medium disabled:opacity-50 transition-standard"
           >
             {submitting ? 'Submitting...' : 'Send report'}
           </button>
@@ -163,23 +163,20 @@ export function ReportsClient({ initialReports }: ReportsClientProps) {
       </section>
 
       <section className="glass-surface rounded-2xl p-6 space-y-4" aria-labelledby="my-reports-heading">
-        <h2 id="my-reports-heading" className="text-lg font-semibold text-text-primary">
+        <h2 id="my-reports-heading" className="text-lg font-medium text-text-primary">
           Your submitted reports
         </h2>
 
         {reports.length === 0 ? (
-          <p className="text-sm text-text-muted">You have not submitted any reports.</p>
+          <p className="text-sm text-text-muted">You have not submitted any reports</p>
         ) : (
-          <ul className="space-y-3">
+          <ul className="divide-y divide-border-subtle rounded-xl border border-border-subtle bg-bg">
             {reports.map((report) => (
-              <li
-                key={report.id}
-                className="rounded-xl border border-border-subtle bg-bg-subtle p-4 space-y-2"
-              >
+              <li key={report.id} className="p-4 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-medium text-text-primary">{report.subject}</span>
                   <span
-                    className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                    className={`rounded-md border px-2 py-0.5 text-xs font-medium ${
                       STATUS_BADGE[report.status] || STATUS_BADGE.open
                     }`}
                   >
@@ -188,11 +185,11 @@ export function ReportsClient({ initialReports }: ReportsClientProps) {
                 </div>
                 <p className="text-xs text-text-secondary line-clamp-3">{report.description}</p>
                 {report.admin_notes && (
-                  <p className="rounded-lg border border-border-subtle bg-bg px-3 py-2 text-xs text-text-primary">
+                  <p className="rounded-lg border border-border-subtle bg-bg-subtle px-3 py-2 text-xs text-text-primary">
                     <strong>Admin note:</strong> {report.admin_notes}
                   </p>
                 )}
-                <p className="text-[11px] text-text-muted">
+                <p className="text-xs text-text-muted tabular-nums">
                   {report.category} · {new Date(report.created_at).toLocaleString()}
                 </p>
               </li>

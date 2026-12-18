@@ -57,7 +57,7 @@ export function ConnectedAppsCard() {
         setGrants((prev) => prev.filter((g) => g.clientId !== clientId));
       }
     } catch {
-      setError('Could not revoke app access.');
+      setError('Could not revoke app access');
     } finally {
       setRevokingId(null);
     }
@@ -66,15 +66,15 @@ export function ConnectedAppsCard() {
   return (
     <section className="glass-surface rounded-2xl p-6 space-y-4" aria-labelledby="connected-apps-heading">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-bg-subtle text-accent">
-          <AppWindow className="h-5 w-5" aria-hidden="true" />
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-bg text-text-secondary">
+          <AppWindow size={16} strokeWidth={1.5} aria-hidden="true" />
         </div>
         <div>
-          <h2 id="connected-apps-heading" className="text-lg font-semibold text-text-primary">
+          <h2 id="connected-apps-heading" className="text-lg font-medium text-text-primary">
             Connected f0undr apps
           </h2>
           <p className="text-sm text-text-secondary">
-            Websites and apps authorized via &ldquo;Sign in with f0undr&rdquo;.
+            Websites and apps authorized via Sign in with f0undr
           </p>
         </div>
       </div>
@@ -83,19 +83,19 @@ export function ConnectedAppsCard() {
         <p className="text-sm text-text-muted">Checking authorized apps...</p>
       ) : grants.length === 0 ? (
         <p className="text-sm text-text-muted">
-          No third-party or ecosystem apps have active OAuth access yet.
+          No ecosystem apps have active OAuth access yet
         </p>
       ) : (
-        <ul className="space-y-2.5">
+        <ul className="divide-y divide-border-subtle rounded-xl border border-border-subtle bg-bg">
           {grants.map((grant) => (
             <li
               key={grant.clientId}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-subtle bg-bg-subtle px-4 py-3"
+              className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
             >
               <div>
                 <p className="text-sm font-medium text-text-primary">{grant.clientName}</p>
-                <p className="text-xs text-text-secondary">
-                  Scopes: <span className="font-mono">{grant.scopes.join(', ')}</span> · Authorized{' '}
+                <p className="text-xs text-text-muted tabular-nums">
+                  Scopes <span className="font-mono">{grant.scopes.join(', ')}</span> · Authorized{' '}
                   {new Date(grant.grantedAt).toLocaleDateString()}
                 </p>
               </div>
@@ -103,9 +103,9 @@ export function ConnectedAppsCard() {
                 type="button"
                 onClick={() => handleRevoke(grant.clientId)}
                 disabled={revokingId === grant.clientId}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle px-3 py-1.5 text-xs text-text-secondary hover:border-danger/40 hover:text-danger transition-standard"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle px-3 text-xs text-text-secondary hover:border-danger/40 hover:text-danger transition-standard"
               >
-                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <Trash2 size={14} strokeWidth={1.5} aria-hidden="true" />
                 <span>{revokingId === grant.clientId ? 'Revoking...' : 'Revoke'}</span>
               </button>
             </li>

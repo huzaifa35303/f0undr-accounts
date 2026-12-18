@@ -3,7 +3,7 @@
 import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Eye, EyeOff, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import { Eye, EyeOff, ShieldAlert, Check } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { GoogleAuthButton } from '@/components/GoogleAuthButton';
 import { sanitizeNextPath } from '@/lib/security';
@@ -30,7 +30,7 @@ function SignUpForm() {
     setError(null);
 
     if (!acceptedTerms) {
-      setError('Confirm that you are at least 13 years old and accept the Terms and Privacy Policy.');
+      setError('Confirm that you are at least 13 years old and accept the Terms and Privacy Policy');
       return;
     }
 
@@ -55,7 +55,7 @@ function SignUpForm() {
       };
 
       if (!res.ok) {
-        setError(payload.error || 'Could not create account.');
+        setError(payload.error || 'Could not create account');
         setLoading(false);
         return;
       }
@@ -67,7 +67,7 @@ function SignUpForm() {
         router.refresh();
       }
     } catch {
-      setError('Network error while creating your account.');
+      setError('Network error while creating your account');
       setLoading(false);
     }
   }
@@ -75,12 +75,12 @@ function SignUpForm() {
   return (
     <div className="mx-auto w-full max-w-md px-4 py-10 sm:py-14">
       <div className="glass-surface rounded-2xl p-6 sm:p-8 space-y-6">
-        <div className="space-y-1.5">
-          <h1 className="text-2xl font-semibold tracking-tight text-text-primary">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-medium tracking-tight text-text-primary">
             Create your f0undr Account
           </h1>
           <p className="text-sm text-text-secondary">
-            Only your name, email, and a f0undr password are needed.
+            Name, email, and a dedicated f0undr password
           </p>
         </div>
 
@@ -93,10 +93,10 @@ function SignUpForm() {
         </div>
 
         <div
-          className="flex items-start gap-2.5 rounded-xl border border-warning/30 bg-warning-subtle px-3.5 py-2.5 text-xs text-text-primary"
+          className="flex items-start gap-2.5 rounded-lg border border-warning/30 bg-warning-subtle px-3.5 py-2.5 text-xs leading-relaxed text-text-primary"
           role="note"
         >
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
+          <ShieldAlert size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-warning" aria-hidden="true" />
           <span>
             Create a unique <strong>f0undr password</strong>. Never enter your Gmail or personal email password here.
           </span>
@@ -117,8 +117,8 @@ function SignUpForm() {
               maxLength={80}
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              placeholder="Your name"
-              className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
+              placeholder="Name"
+              className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
             />
           </div>
 
@@ -135,7 +135,7 @@ function SignUpForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
+              className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
             />
           </div>
 
@@ -153,8 +153,8 @@ function SignUpForm() {
                 minLength={10}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="At least 10 characters"
-                className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 pr-10 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
+                placeholder="10+ characters"
+                className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 pr-10 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
               />
               <button
                 type="button"
@@ -162,50 +162,49 @@ function SignUpForm() {
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-text-muted hover:text-text-primary"
               >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {showPassword ? <EyeOff size={16} strokeWidth={1.5} /> : <Eye size={16} strokeWidth={1.5} />}
               </button>
             </div>
 
-            <ul className="mt-2 space-y-1 text-xs text-text-secondary">
-              <li className={`flex items-center gap-1.5 ${hasLength ? 'text-success' : ''}`}>
-                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <ul className="mt-2 space-y-1 text-xs text-text-muted">
+              <li className={`flex items-center gap-2 ${hasLength ? 'text-success' : ''}`}>
+                <Check size={14} strokeWidth={1.5} aria-hidden="true" />
                 <span>At least 10 characters</span>
               </li>
-              <li className={`flex items-center gap-1.5 ${hasCase ? 'text-success' : ''}`}>
-                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <li className={`flex items-center gap-2 ${hasCase ? 'text-success' : ''}`}>
+                <Check size={14} strokeWidth={1.5} aria-hidden="true" />
                 <span>Upper and lowercase letters</span>
               </li>
-              <li className={`flex items-center gap-1.5 ${hasDigit ? 'text-success' : ''}`}>
-                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <li className={`flex items-center gap-2 ${hasDigit ? 'text-success' : ''}`}>
+                <Check size={14} strokeWidth={1.5} aria-hidden="true" />
                 <span>At least one number</span>
               </li>
             </ul>
           </div>
 
-          <label className="flex items-start gap-2.5 text-xs text-text-secondary cursor-pointer">
+          <label className="flex items-start gap-2.5 text-xs leading-relaxed text-text-secondary cursor-pointer">
             <input
               type="checkbox"
               checked={acceptedTerms}
               onChange={(e) => setAcceptedTerms(e.target.checked)}
               required
-              className="mt-0.5 h-4 w-4 rounded border-border-strong bg-bg-subtle accent-accent"
+              className="mt-0.5 h-4 w-4 rounded border-border-strong bg-bg accent-accent"
             />
             <span>
               I confirm I am at least 13 years old and agree to the{' '}
-              <Link href="/terms" className="text-accent hover:underline">
+              <Link href="/terms" className="text-text-primary underline underline-offset-2 hover:text-accent">
                 Terms of Service
               </Link>{' '}
               and{' '}
-              <Link href="/privacy" className="text-accent hover:underline">
+              <Link href="/privacy" className="text-text-primary underline underline-offset-2 hover:text-accent">
                 Privacy Policy
               </Link>
-              .
             </span>
           </label>
 
           {error && (
             <p
-              className="rounded-xl border border-danger/40 bg-danger-subtle px-3.5 py-2.5 text-sm text-danger"
+              className="rounded-lg border border-danger/40 bg-danger-subtle px-3.5 py-2.5 text-sm text-danger"
               role="alert"
             >
               {error}
@@ -215,7 +214,7 @@ function SignUpForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-50 transition-standard"
+            className="btn-primary h-10 w-full rounded-lg px-4 text-sm font-medium disabled:opacity-50 transition-standard"
           >
             {loading ? 'Creating account...' : 'Create account'}
           </button>
@@ -225,7 +224,7 @@ function SignUpForm() {
           Already have a f0undr Account?{' '}
           <Link
             href={nextPath !== '/profile' ? `/login?next=${encodeURIComponent(nextPath)}` : '/login'}
-            className="font-medium text-accent hover:underline"
+            className="font-medium text-text-primary hover:underline"
           >
             Log in
           </Link>

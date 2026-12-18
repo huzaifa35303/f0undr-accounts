@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Flag, ShieldCheck, Users, Activity, CheckCircle2 } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 export interface AdminStats {
   total_users: number;
@@ -92,7 +92,7 @@ export function AdminDashboardClient({
       };
 
       if (!res.ok || !payload.report) {
-        setError(payload.error || 'Could not update report.');
+        setError(payload.error || 'Could not update report');
         setSaving(false);
         return;
       }
@@ -124,9 +124,9 @@ export function AdminDashboardClient({
           r.status === 'open' || r.status === 'investigating'
         ).length,
       }));
-      setFeedback('Report updated.');
+      setFeedback('Report updated');
     } catch {
-      setError('Failed to save report update.');
+      setError('Failed to save report update');
     } finally {
       setSaving(false);
     }
@@ -140,39 +140,27 @@ export function AdminDashboardClient({
   return (
     <div className="space-y-8">
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Account metrics">
-        <div className="glass-surface rounded-2xl p-5 space-y-2">
-          <div className="flex items-center justify-between text-text-secondary">
-            <span className="text-xs font-medium">Total users</span>
-            <Users className="h-4 w-4 text-accent" aria-hidden="true" />
-          </div>
-          <p className="text-3xl font-semibold tabular-nums text-text-primary">{stats.total_users}</p>
+        <div className="glass-surface rounded-xl p-5 space-y-1.5">
+          <p className="text-xs text-text-secondary">Total users</p>
+          <p className="text-3xl font-medium tabular-nums text-text-primary">{stats.total_users}</p>
           <p className="text-xs text-text-muted tabular-nums">{stats.verified_users} email verified</p>
         </div>
 
-        <div className="glass-surface rounded-2xl p-5 space-y-2">
-          <div className="flex items-center justify-between text-text-secondary">
-            <span className="text-xs font-medium">Two-step (2FA) users</span>
-            <ShieldCheck className="h-4 w-4 text-success" aria-hidden="true" />
-          </div>
-          <p className="text-3xl font-semibold tabular-nums text-text-primary">{stats.mfa_enabled_users}</p>
+        <div className="glass-surface rounded-xl p-5 space-y-1.5">
+          <p className="text-xs text-text-secondary">Two-step (2FA) users</p>
+          <p className="text-3xl font-medium tabular-nums text-text-primary">{stats.mfa_enabled_users}</p>
           <p className="text-xs text-text-muted">TOTP authenticator enrolled</p>
         </div>
 
-        <div className="glass-surface rounded-2xl p-5 space-y-2">
-          <div className="flex items-center justify-between text-text-secondary">
-            <span className="text-xs font-medium">Active sessions</span>
-            <Activity className="h-4 w-4 text-accent" aria-hidden="true" />
-          </div>
-          <p className="text-3xl font-semibold tabular-nums text-text-primary">{stats.active_sessions}</p>
-          <p className="text-xs text-text-muted">Across connected devices</p>
+        <div className="glass-surface rounded-xl p-5 space-y-1.5">
+          <p className="text-xs text-text-secondary">Active sessions</p>
+          <p className="text-3xl font-medium tabular-nums text-text-primary">{stats.active_sessions}</p>
+          <p className="text-xs text-text-muted">Connected devices</p>
         </div>
 
-        <div className="glass-surface rounded-2xl p-5 space-y-2">
-          <div className="flex items-center justify-between text-text-secondary">
-            <span className="text-xs font-medium">Open reports</span>
-            <Flag className="h-4 w-4 text-warning" aria-hidden="true" />
-          </div>
-          <p className="text-3xl font-semibold tabular-nums text-text-primary">{stats.open_reports}</p>
+        <div className="glass-surface rounded-xl p-5 space-y-1.5">
+          <p className="text-xs text-text-secondary">Open reports</p>
+          <p className="text-3xl font-medium tabular-nums text-text-primary">{stats.open_reports}</p>
           <p className="text-xs text-text-muted tabular-nums">{stats.total_reports} total submitted</p>
         </div>
       </section>
@@ -180,12 +168,12 @@ export function AdminDashboardClient({
       <section className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div className="glass-surface rounded-2xl p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold text-text-primary">Reports queue</h2>
+            <h2 className="text-lg font-medium text-text-primary">Reports queue</h2>
             <select
               aria-label="Filter reports by status"
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="rounded-xl border border-border-strong bg-bg-subtle px-3 py-1.5 text-xs text-text-primary focus:border-accent"
+              className="h-8 rounded-lg border border-border-strong bg-bg px-3 text-xs text-text-primary focus:border-accent"
             >
               <option value="all">All ({reports.length})</option>
               <option value="open">Open</option>
@@ -196,9 +184,9 @@ export function AdminDashboardClient({
           </div>
 
           {visibleReports.length === 0 ? (
-            <p className="text-sm text-text-muted">No reports match this filter.</p>
+            <p className="text-sm text-text-muted">No reports match this filter</p>
           ) : (
-            <ul className="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
+            <ul className="space-y-2 max-h-[420px] overflow-y-auto pr-1">
               {visibleReports.map((report) => {
                 const isSelected = selectedReport?.id === report.id;
                 return (
@@ -206,21 +194,21 @@ export function AdminDashboardClient({
                     <button
                       type="button"
                       onClick={() => selectReport(report)}
-                      className={`w-full rounded-xl border p-3.5 text-left transition-standard ${
+                      className={`w-full rounded-lg border p-3.5 text-left transition-standard ${
                         isSelected
-                          ? 'border-accent/60 bg-accent-subtle'
-                          : 'border-border-subtle bg-bg-subtle hover:border-border-strong'
+                          ? 'border-border-strong bg-bg-hover'
+                          : 'border-border-subtle bg-bg hover:border-border-strong'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-medium text-text-primary">
                           {report.subject}
                         </span>
-                        <span className="rounded-full border border-border-subtle bg-bg px-2.5 py-0.5 text-[11px] text-text-secondary">
+                        <span className="rounded-md border border-border-subtle bg-bg-subtle px-2 py-0.5 text-xs text-text-secondary">
                           {report.status}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-text-muted">
+                      <p className="mt-1 text-xs text-text-muted tabular-nums">
                         {report.category} · {new Date(report.created_at).toLocaleString()}
                       </p>
                     </button>
@@ -232,13 +220,13 @@ export function AdminDashboardClient({
         </div>
 
         <div className="glass-surface rounded-2xl p-6 space-y-4">
-          <h2 className="text-lg font-semibold text-text-primary">Triage report</h2>
+          <h2 className="text-lg font-medium text-text-primary">Triage report</h2>
           {!selectedReport ? (
-            <p className="text-sm text-text-muted">Select a report from the queue to review it.</p>
+            <p className="text-sm text-text-muted">Select a report from the queue to review it</p>
           ) : (
             <form onSubmit={handleUpdateReport} className="space-y-4">
-              <div className="rounded-xl border border-border-subtle bg-bg-subtle p-4 space-y-2">
-                <p className="text-sm font-semibold text-text-primary">{selectedReport.subject}</p>
+              <div className="rounded-lg border border-border-subtle bg-bg p-4 space-y-2">
+                <p className="text-sm font-medium text-text-primary">{selectedReport.subject}</p>
                 <p className="text-xs text-text-muted">
                   Category: {selectedReport.category} · Reporter ID:{' '}
                   <span className="font-mono">{selectedReport.reporter_id || 'deleted-user'}</span>
@@ -256,7 +244,7 @@ export function AdminDashboardClient({
                   id="admin-report-status"
                   value={nextStatus}
                   onChange={(e) => setNextStatus(e.target.value as AdminReportRow['status'])}
-                  className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2 text-sm text-text-primary focus:border-accent"
+                  className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 text-sm text-text-primary focus:border-accent"
                 >
                   <option value="open">Open</option>
                   <option value="investigating">Investigating</option>
@@ -274,8 +262,8 @@ export function AdminDashboardClient({
                   rows={3}
                   value={adminNotes}
                   onChange={(e) => setAdminNotes(e.target.value)}
-                  placeholder="Optional action taken or note to the user..."
-                  className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2 text-sm text-text-primary focus:border-accent"
+                  placeholder="Optional action taken or note"
+                  className="w-full rounded-lg border border-border-strong bg-bg px-3.5 py-2 text-sm text-text-primary focus:border-accent"
                 />
               </div>
 
@@ -289,7 +277,7 @@ export function AdminDashboardClient({
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-50 transition-standard"
+                className="btn-primary h-9 rounded-lg px-4 text-sm font-medium disabled:opacity-50 transition-standard"
               >
                 {saving ? 'Saving...' : 'Save resolution'}
               </button>
@@ -301,13 +289,13 @@ export function AdminDashboardClient({
       <section className="glass-surface rounded-2xl p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-semibold text-text-primary">Registered accounts</h2>
+            <h2 className="text-lg font-medium text-text-primary">Registered accounts</h2>
             <p className="text-xs text-text-secondary">
               Shows account metadata only. Passwords and password hashes are never queried or shown.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success-subtle px-3 py-1 text-xs text-success">
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-success/30 bg-success-subtle px-2.5 py-1 text-xs text-success">
+            <Check size={14} strokeWidth={1.5} aria-hidden="true" />
             Zero password exposure
           </span>
         </div>
@@ -330,7 +318,7 @@ export function AdminDashboardClient({
                   <td className="py-3 pr-4 font-mono text-xs text-text-secondary">{u.email}</td>
                   <td className="py-3 pr-4">
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs ${
+                      className={`rounded-md px-2 py-0.5 text-xs ${
                         u.emailConfirmed
                           ? 'bg-success-subtle text-success'
                           : 'bg-warning-subtle text-warning'
@@ -340,7 +328,7 @@ export function AdminDashboardClient({
                     </span>
                   </td>
                   <td className="py-3 pr-4 font-mono text-xs text-text-secondary">{u.role}</td>
-                  <td className="py-3 text-xs text-text-muted">
+                  <td className="py-3 text-xs text-text-muted tabular-nums">
                     {new Date(u.createdAt).toLocaleDateString()}
                   </td>
                 </tr>

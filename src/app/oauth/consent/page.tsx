@@ -39,7 +39,7 @@ function OAuthConsentContent() {
     async function loadConsent() {
       if (!authorizationId) {
         if (active) {
-          setError('Missing authorization_id in URL.');
+          setError('Missing authorization_id in URL');
           setLoading(false);
         }
         return;
@@ -65,7 +65,7 @@ function OAuthConsentContent() {
         if (detailsErr || !data) {
           setError(
             detailsErr?.message ||
-              'Could not load OAuth authorization request. Make sure OAuth 2.1 Server is enabled in Supabase Auth.'
+              'Could not load OAuth authorization request'
           );
           setLoading(false);
           return;
@@ -94,7 +94,7 @@ function OAuthConsentContent() {
         setLoading(false);
       } catch {
         if (active) {
-          setError('Unable to reach Supabase OAuth server.');
+          setError('Unable to reach Supabase OAuth server');
           setLoading(false);
         }
       }
@@ -122,14 +122,14 @@ function OAuthConsentContent() {
           });
 
       if (result.error || !result.data?.redirect_url) {
-        setError(result.error?.message || 'Could not complete authorization decision.');
+        setError(result.error?.message || 'Could not complete authorization decision');
         setSubmitting(false);
         return;
       }
 
       window.location.href = result.data.redirect_url;
     } catch {
-      setError('Failed to process OAuth consent.');
+      setError('Failed to process OAuth consent');
       setSubmitting(false);
     }
   }
@@ -142,13 +142,13 @@ function OAuthConsentContent() {
         ) : error ? (
           <div className="space-y-4">
             <div className="flex items-center gap-2.5 text-danger">
-              <ShieldAlert className="h-5 w-5" aria-hidden="true" />
-              <h1 className="text-lg font-semibold">Authorization error</h1>
+              <ShieldAlert size={18} strokeWidth={1.5} aria-hidden="true" />
+              <h1 className="text-lg font-medium">Authorization error</h1>
             </div>
             <p className="text-sm text-text-secondary">{error}</p>
             <Link
               href="/profile"
-              className="inline-block rounded-xl border border-border-strong bg-bg-subtle px-4 py-2 text-sm font-medium text-text-primary hover:bg-bg-hover transition-standard"
+              className="inline-flex h-9 items-center rounded-lg border border-border-strong bg-bg-hover px-4 text-sm font-medium text-text-primary transition-standard"
             >
               Return to profile
             </Link>
@@ -156,25 +156,25 @@ function OAuthConsentContent() {
         ) : details ? (
           <>
             <div className="space-y-2">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent/40 bg-accent-subtle text-accent">
-                <LockKeyhole className="h-5 w-5" aria-hidden="true" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-strong bg-bg text-text-secondary">
+                <LockKeyhole size={18} strokeWidth={1.5} aria-hidden="true" />
               </div>
-              <h1 className="text-2xl font-semibold text-text-primary">
+              <h1 className="text-2xl font-medium tracking-tight text-text-primary">
                 Sign in to {details.clientName}
               </h1>
               <p className="text-sm text-text-secondary">
-                Signed in as <strong className="text-text-primary">{details.userEmail}</strong>
+                Signed in as <strong className="text-text-primary font-medium">{details.userEmail}</strong>
               </p>
             </div>
 
-            <div className="rounded-xl border border-border-subtle bg-bg-subtle p-4 space-y-3">
+            <div className="rounded-xl border border-border-subtle bg-bg p-4 space-y-3">
               <p className="text-xs font-medium text-text-secondary">
-                {details.clientName} is requesting permission to:
+                {details.clientName} is requesting permission to
               </p>
               <ul className="space-y-2">
                 {details.scopes.map((scope) => (
                   <li key={scope} className="flex items-start gap-2 text-sm text-text-primary">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <Check size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
                     <span>{SCOPE_LABELS[scope] || `Access scope: ${scope}`}</span>
                   </li>
                 ))}
@@ -190,7 +190,7 @@ function OAuthConsentContent() {
                 type="button"
                 onClick={() => handleDecision(false)}
                 disabled={submitting}
-                className="rounded-xl border border-border-strong bg-bg-subtle px-4 py-2.5 text-sm font-medium text-text-primary hover:bg-bg-hover disabled:opacity-50 transition-standard"
+                className="h-10 rounded-lg border border-border-strong bg-bg-hover px-4 text-sm font-medium text-text-primary hover:border-text-muted disabled:opacity-50 transition-standard"
               >
                 Deny
               </button>
@@ -198,7 +198,7 @@ function OAuthConsentContent() {
                 type="button"
                 onClick={() => handleDecision(true)}
                 disabled={submitting}
-                className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-50 transition-standard"
+                className="btn-primary h-10 rounded-lg px-4 text-sm font-medium disabled:opacity-50 transition-standard"
               >
                 {submitting ? 'Authorizing...' : 'Allow access'}
               </button>

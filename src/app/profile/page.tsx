@@ -53,11 +53,11 @@ export default async function ProfilePage() {
 
       <main className="mx-auto w-full max-w-container flex-1 px-4 py-10 sm:px-6">
         <div className="mb-8 space-y-1">
-          <h1 className="text-3xl font-semibold tracking-tight text-text-primary">
-            Account & Security
+          <h1 className="text-3xl font-medium tracking-tight text-text-primary">
+            Account &amp; Security
           </h1>
           <p className="text-sm text-text-secondary">
-            Manage your f0undr identity, password, two-step authenticator, and active devices.
+            Manage your f0undr identity, password, two-step authenticator, and active devices
           </p>
         </div>
 

@@ -52,9 +52,9 @@ function LoginForm() {
         }
         const suffix =
           typeof payload.remainingAttempts === 'number' && payload.remainingAttempts > 0
-            ? ` (${payload.remainingAttempts} attempt${payload.remainingAttempts === 1 ? '' : 's'} remaining before temporary lockout)`
+            ? ` (${payload.remainingAttempts} attempt${payload.remainingAttempts === 1 ? '' : 's'} left)`
             : '';
-        setError(`${payload.error || 'Sign-in failed.'}${suffix}`);
+        setError(`${payload.error || 'Sign-in failed'}${suffix}`);
         setLoading(false);
         return;
       }
@@ -68,7 +68,7 @@ function LoginForm() {
       router.push(nextPath);
       router.refresh();
     } catch {
-      setError('Network error while signing in.');
+      setError('Network error while signing in');
       setLoading(false);
     }
   }
@@ -89,7 +89,7 @@ function LoginForm() {
 
       const totpFactor = factors.totp.find((f) => f.status === 'verified');
       if (!totpFactor) {
-        setError('No verified authenticator factor found on this account.');
+        setError('No verified authenticator factor found on this account');
         setLoading(false);
         return;
       }
@@ -100,7 +100,7 @@ function LoginForm() {
       });
 
       if (verifyErr) {
-        setError('Invalid 6-digit authenticator code. Try again.');
+        setError('Invalid 6-digit authenticator code');
         setLoading(false);
         return;
       }
@@ -108,7 +108,7 @@ function LoginForm() {
       router.push(nextPath);
       router.refresh();
     } catch {
-      setError('Failed to verify authenticator code.');
+      setError('Failed to verify authenticator code');
       setLoading(false);
     }
   }
@@ -118,12 +118,12 @@ function LoginForm() {
       <div className="glass-surface rounded-2xl p-6 sm:p-8 space-y-6">
         {!mfaStep ? (
           <>
-            <div className="space-y-1.5">
-              <h1 className="text-2xl font-semibold tracking-tight text-text-primary">
+            <div className="space-y-1">
+              <h1 className="text-2xl font-medium tracking-tight text-text-primary">
                 Sign in to f0undr
               </h1>
               <p className="text-sm text-text-secondary">
-                Use your f0undr Account email and password.
+                Use your f0undr Account email and password
               </p>
             </div>
 
@@ -148,7 +148,7 @@ function LoginForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
+                  className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
                 />
               </div>
 
@@ -157,8 +157,8 @@ function LoginForm() {
                   <label htmlFor="password" className="block text-sm font-medium text-text-primary">
                     f0undr password
                   </label>
-                  <Link href="/forgot-password" className="text-xs font-medium text-accent hover:underline">
-                    Forgot password?
+                  <Link href="/forgot-password" className="text-xs text-text-secondary hover:text-text-primary">
+                    Forgot password
                   </Link>
                 </div>
                 <div className="relative">
@@ -169,8 +169,8 @@ function LoginForm() {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your f0undr password"
-                    className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 pr-10 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
+                    placeholder="Password"
+                    className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 pr-10 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
                   />
                   <button
                     type="button"
@@ -178,21 +178,21 @@ function LoginForm() {
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-text-muted hover:text-text-primary"
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showPassword ? <EyeOff size={16} strokeWidth={1.5} /> : <Eye size={16} strokeWidth={1.5} />}
                   </button>
                 </div>
               </div>
 
               {error && (
                 <div
-                  className="rounded-xl border border-danger/40 bg-danger-subtle px-3.5 py-2.5 text-sm text-danger space-y-1.5"
+                  className="rounded-lg border border-danger/40 bg-danger-subtle px-3.5 py-2.5 text-sm text-danger space-y-1.5"
                   role="alert"
                 >
                   <p>{error}</p>
                   {unverifiedEmail && (
                     <Link
                       href={`/verify-email?email=${encodeURIComponent(email.trim().toLowerCase())}`}
-                      className="inline-block text-xs font-medium text-accent underline"
+                      className="inline-block text-xs font-medium text-text-primary underline"
                     >
                       Resend verification email
                     </Link>
@@ -203,7 +203,7 @@ function LoginForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-50 transition-standard"
+                className="btn-primary h-10 w-full rounded-lg px-4 text-sm font-medium disabled:opacity-50 transition-standard"
               >
                 {loading ? 'Signing in...' : 'Sign in'}
               </button>
@@ -213,7 +213,7 @@ function LoginForm() {
               New to f0undr?{' '}
               <Link
                 href={nextPath !== '/profile' ? `/signup?next=${encodeURIComponent(nextPath)}` : '/signup'}
-                className="font-medium text-accent hover:underline"
+                className="font-medium text-text-primary hover:underline"
               >
                 Create an account
               </Link>
@@ -222,13 +222,13 @@ function LoginForm() {
         ) : (
           <form onSubmit={handleMfaVerify} className="space-y-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent/40 bg-accent-subtle text-accent">
-                <KeyRound className="h-5 w-5" aria-hidden="true" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-border-strong bg-bg text-text-secondary">
+                <KeyRound size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
               <div>
-                <h1 className="text-xl font-semibold text-text-primary">Two-step verification</h1>
+                <h1 className="text-xl font-medium text-text-primary">Two-step verification</h1>
                 <p className="text-xs text-text-secondary">
-                  Enter the 6-digit code from your authenticator app.
+                  Enter the 6-digit code from your authenticator app
                 </p>
               </div>
             </div>
@@ -248,12 +248,12 @@ function LoginForm() {
                 value={totpCode}
                 onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, ''))}
                 placeholder="123456"
-                className="w-full rounded-xl border border-border-strong bg-bg-subtle px-4 py-3 text-center font-mono text-lg tracking-[0.3em] text-text-primary placeholder:text-text-muted focus:border-accent"
+                className="h-11 w-full rounded-lg border border-border-strong bg-bg px-4 text-center font-mono text-base tabular-nums tracking-[0.2em] text-text-primary placeholder:text-text-muted focus:border-accent"
               />
             </div>
 
             {error && (
-              <p className="rounded-xl border border-danger/40 bg-danger-subtle px-3.5 py-2.5 text-sm text-danger" role="alert">
+              <p className="rounded-lg border border-danger/40 bg-danger-subtle px-3.5 py-2.5 text-sm text-danger" role="alert">
                 {error}
               </p>
             )}
@@ -261,7 +261,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={loading || totpCode.length !== 6}
-              className="w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-50 transition-standard"
+              className="btn-primary h-10 w-full rounded-lg px-4 text-sm font-medium disabled:opacity-50 transition-standard"
             >
               {loading ? 'Verifying...' : 'Verify and continue'}
             </button>

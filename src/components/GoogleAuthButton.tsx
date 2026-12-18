@@ -42,8 +42,8 @@ export function GoogleAuthButton({
     } catch (err) {
       setError(
         err instanceof Error && /Missing NEXT_PUBLIC_SUPABASE/i.test(err.message)
-          ? 'Supabase is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local.'
-          : 'Could not start Google sign-in.'
+          ? 'Supabase is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local'
+          : 'Could not start Google sign-in'
       );
       setLoading(false);
     }
@@ -55,7 +55,7 @@ export function GoogleAuthButton({
         type="button"
         onClick={handleGoogleLogin}
         disabled={loading}
-        className="flex w-full items-center justify-center gap-3 rounded-xl border border-border-strong bg-bg-subtle px-4 py-2.5 text-sm font-medium text-text-primary hover:bg-bg-hover disabled:opacity-50 transition-standard"
+        className="flex h-10 w-full items-center justify-center gap-2.5 rounded-lg border border-border-strong bg-bg-hover px-4 text-sm font-medium text-text-primary hover:border-text-muted active:scale-[0.985] disabled:opacity-50 transition-standard"
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
           <path

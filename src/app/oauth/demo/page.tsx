@@ -48,36 +48,36 @@ export default async function OAuthDemoPage() {
     <div className="min-h-screen flex flex-col">
       <Navbar userEmail={userEmail} isAdmin={isAdmin} />
       <main className="mx-auto w-full max-w-container flex-1 px-4 py-10 sm:px-6 space-y-8">
-        <div className="space-y-1.5">
-          <h1 className="text-3xl font-semibold tracking-tight text-text-primary">
+        <div className="space-y-1">
+          <h1 className="text-3xl font-medium tracking-tight text-text-primary">
             One login for everything f0undr
           </h1>
           <p className="text-sm text-text-secondary">
-            Connect any future f0undr website, mobile app, or desktop client using Supabase OAuth 2.1 + PKCE.
+            Connect any f0undr website, mobile app, or desktop client using Supabase OAuth 2.1 + PKCE
           </p>
         </div>
 
         <section className="glass-surface rounded-2xl p-6 space-y-4">
-          <h2 className="text-lg font-semibold text-text-primary">
+          <h2 className="text-lg font-medium text-text-primary">
             OpenID Connect endpoints
           </h2>
           <div className="grid gap-3 sm:grid-cols-2 text-xs">
-            <div className="rounded-xl border border-border-subtle bg-bg-subtle p-3.5 space-y-1">
+            <div className="rounded-lg border border-border-subtle bg-bg p-3.5 space-y-1">
               <p className="text-text-muted">Discovery URL</p>
               <p className="font-mono text-text-primary break-all">
                 {issuerUrl}/.well-known/openid-configuration
               </p>
             </div>
-            <div className="rounded-xl border border-border-subtle bg-bg-subtle p-3.5 space-y-1">
-              <p className="text-text-muted">Consent Page Route (this app)</p>
+            <div className="rounded-lg border border-border-subtle bg-bg p-3.5 space-y-1">
+              <p className="text-text-muted">Consent route</p>
               <p className="font-mono text-text-primary break-all">/oauth/consent</p>
             </div>
-            <div className="rounded-xl border border-border-subtle bg-bg-subtle p-3.5 space-y-1">
-              <p className="text-text-muted">Authorization Endpoint</p>
+            <div className="rounded-lg border border-border-subtle bg-bg p-3.5 space-y-1">
+              <p className="text-text-muted">Authorization endpoint</p>
               <p className="font-mono text-text-primary break-all">{issuerUrl}/oauth/authorize</p>
             </div>
-            <div className="rounded-xl border border-border-subtle bg-bg-subtle p-3.5 space-y-1">
-              <p className="text-text-muted">Token &amp; UserInfo Endpoints</p>
+            <div className="rounded-lg border border-border-subtle bg-bg p-3.5 space-y-1">
+              <p className="text-text-muted">Token &amp; UserInfo endpoints</p>
               <p className="font-mono text-text-primary break-all">
                 {issuerUrl}/oauth/token · /oauth/userinfo
               </p>
@@ -86,14 +86,14 @@ export default async function OAuthDemoPage() {
         </section>
 
         <section className="glass-surface rounded-2xl p-6 space-y-4">
-          <h2 className="text-lg font-semibold text-text-primary">
-            Drop-in &ldquo;Sign in with f0undr&rdquo; integration
+          <h2 className="text-lg font-medium text-text-primary">
+            Drop-in Sign in with f0undr integration
           </h2>
           <p className="text-sm text-text-secondary">
-            Register your client app under Supabase Dashboard → Authentication → OAuth Apps, then trigger PKCE sign-in with our helper in{' '}
-            <code className="font-mono text-accent">src/lib/f0undrOAuthClient.ts</code>:
+            Register your client app under Supabase Dashboard → Authentication → OAuth Apps, then trigger PKCE sign-in with{' '}
+            <code className="font-mono text-text-primary">src/lib/f0undrOAuthClient.ts</code>
           </p>
-          <pre className="overflow-x-auto rounded-xl border border-border-subtle bg-bg p-4 font-mono text-xs text-text-primary leading-relaxed">
+          <pre className="overflow-x-auto rounded-lg border border-border-subtle bg-bg p-4 font-mono text-xs text-text-primary leading-relaxed">
             {sampleSnippet}
           </pre>
         </section>

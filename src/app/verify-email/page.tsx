@@ -19,7 +19,7 @@ function VerifyEmailContent() {
     setError(null);
     setStatus(null);
     if (!email.trim()) {
-      setError('Enter the email address you signed up with.');
+      setError('Enter the email address you signed up with');
       return;
     }
 
@@ -34,12 +34,12 @@ function VerifyEmailContent() {
       const payload = (await res.json()) as { ok?: boolean; error?: string };
 
       if (!res.ok) {
-        setError(payload.error || 'Could not resend verification email.');
+        setError(payload.error || 'Could not resend verification email');
       } else {
-        setStatus('A fresh verification link has been sent to your inbox.');
+        setStatus('A fresh verification link has been sent to your inbox');
       }
     } catch {
-      setError('Could not resend verification email.');
+      setError('Could not resend verification email');
     } finally {
       setSending(false);
     }
@@ -47,21 +47,21 @@ function VerifyEmailContent() {
 
   return (
     <div className="mx-auto w-full max-w-md px-4 py-12">
-      <div className="glass-surface rounded-2xl p-6 sm:p-8 space-y-5 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-accent/40 bg-accent-subtle text-accent">
-          <MailCheck className="h-6 w-6" aria-hidden="true" />
+      <div className="glass-surface rounded-2xl p-6 sm:p-8 space-y-5">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-strong bg-bg text-text-secondary">
+          <MailCheck size={18} strokeWidth={1.5} aria-hidden="true" />
         </div>
 
-        <div className="space-y-2">
-          <h1 className="text-2xl font-semibold text-text-primary">Check your email</h1>
-          <p className="text-sm text-text-secondary">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl font-medium tracking-tight text-text-primary">Check your email</h1>
+          <p className="text-sm leading-relaxed text-text-secondary">
             We sent a verification link{email ? ` to ${email}` : ''}. Click the link in your inbox to activate your f0undr Account before logging in.
           </p>
         </div>
 
-        <form onSubmit={handleResend} className="space-y-3 text-left pt-2">
+        <form onSubmit={handleResend} className="space-y-3 pt-1">
           <label htmlFor="resend-email" className="block text-xs font-medium text-text-secondary">
-            Did not receive it? Resend confirmation email
+            Resend confirmation email
           </label>
           <input
             id="resend-email"
@@ -70,30 +70,30 @@ function VerifyEmailContent() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
+            className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
           />
           <button
             type="submit"
             disabled={sending}
-            className="w-full rounded-xl border border-border-strong bg-bg-subtle px-4 py-2.5 text-sm font-medium text-text-primary hover:bg-bg-hover disabled:opacity-50 transition-standard"
+            className="h-10 w-full rounded-lg border border-border-strong bg-bg-hover px-4 text-sm font-medium text-text-primary hover:border-text-muted active:scale-[0.985] disabled:opacity-50 transition-standard"
           >
             {sending ? 'Sending...' : 'Resend verification email'}
           </button>
         </form>
 
         {status && (
-          <p className="rounded-xl border border-success/40 bg-success-subtle px-3 py-2 text-xs text-success">
+          <p className="rounded-lg border border-success/40 bg-success-subtle px-3.5 py-2.5 text-xs text-success">
             {status}
           </p>
         )}
         {error && (
-          <p className="rounded-xl border border-danger/40 bg-danger-subtle px-3 py-2 text-xs text-danger" role="alert">
+          <p className="rounded-lg border border-danger/40 bg-danger-subtle px-3.5 py-2.5 text-xs text-danger" role="alert">
             {error}
           </p>
         )}
 
-        <div className="pt-2">
-          <Link href="/login" className="text-sm font-medium text-accent hover:underline">
+        <div className="pt-1">
+          <Link href="/login" className="text-sm font-medium text-text-primary hover:underline">
             Return to log in
           </Link>
         </div>

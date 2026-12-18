@@ -22,7 +22,7 @@ export function DeleteAccountCard({ hasVerifiedMfa }: DeleteAccountCardProps) {
     setError(null);
 
     if (confirmation !== 'DELETE') {
-      setError('Type DELETE in all caps to confirm.');
+      setError('Type DELETE in all caps to confirm');
       return;
     }
 
@@ -35,7 +35,7 @@ export function DeleteAccountCard({ hasVerifiedMfa }: DeleteAccountCardProps) {
         if (aal && aal.nextLevel === 'aal2' && aal.currentLevel !== 'aal2') {
           if (!totpCode.trim()) {
             setNeedsMfaCode(true);
-            setError('Enter your 6-digit authenticator code to delete your account.');
+            setError('Enter your 6-digit authenticator code to delete your account');
             setDeleting(false);
             return;
           }
@@ -47,7 +47,7 @@ export function DeleteAccountCard({ hasVerifiedMfa }: DeleteAccountCardProps) {
               code: totpCode.trim(),
             });
             if (mfaErr) {
-              setError('Invalid authenticator code.');
+              setError('Invalid authenticator code');
               setDeleting(false);
               return;
             }
@@ -66,7 +66,7 @@ export function DeleteAccountCard({ hasVerifiedMfa }: DeleteAccountCardProps) {
         if (payload.code === 'mfa_required') {
           setNeedsMfaCode(true);
         }
-        setError(payload.error || 'Could not delete account.');
+        setError(payload.error || 'Could not delete account');
         setDeleting(false);
         return;
       }
@@ -74,7 +74,7 @@ export function DeleteAccountCard({ hasVerifiedMfa }: DeleteAccountCardProps) {
       router.push('/signup');
       router.refresh();
     } catch {
-      setError('Failed to delete account.');
+      setError('Failed to delete account');
       setDeleting(false);
     }
   }
@@ -85,11 +85,11 @@ export function DeleteAccountCard({ hasVerifiedMfa }: DeleteAccountCardProps) {
       aria-labelledby="delete-account-heading"
     >
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-danger/40 bg-danger-subtle text-danger">
-          <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-danger/30 bg-danger-subtle text-danger">
+          <AlertTriangle size={16} strokeWidth={1.5} aria-hidden="true" />
         </div>
         <div>
-          <h2 id="delete-account-heading" className="text-lg font-semibold text-text-primary">
+          <h2 id="delete-account-heading" className="text-lg font-medium text-text-primary">
             Delete f0undr Account
           </h2>
           <p className="text-sm text-text-secondary">
@@ -110,7 +110,7 @@ export function DeleteAccountCard({ hasVerifiedMfa }: DeleteAccountCardProps) {
               value={confirmation}
               onChange={(e) => setConfirmation(e.target.value)}
               placeholder="DELETE"
-              className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2 text-sm font-mono text-text-primary focus:border-danger"
+              className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 font-mono text-sm text-text-primary focus:border-danger"
             />
           </div>
 
@@ -127,7 +127,7 @@ export function DeleteAccountCard({ hasVerifiedMfa }: DeleteAccountCardProps) {
                 value={totpCode}
                 onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, ''))}
                 placeholder="123456"
-                className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2 text-sm font-mono text-text-primary focus:border-danger"
+                className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 font-mono text-sm tabular-nums text-text-primary focus:border-danger"
               />
             </div>
           )}
@@ -142,7 +142,7 @@ export function DeleteAccountCard({ hasVerifiedMfa }: DeleteAccountCardProps) {
         <button
           type="submit"
           disabled={deleting || confirmation !== 'DELETE'}
-          className="rounded-xl border border-danger/50 bg-danger-subtle px-4 py-2 text-sm font-semibold text-danger hover:bg-danger/20 disabled:opacity-40 transition-standard"
+          className="h-9 rounded-lg border border-danger/40 bg-danger-subtle px-4 text-sm font-medium text-danger hover:bg-danger/20 disabled:opacity-40 transition-standard"
         >
           {deleting ? 'Deleting account...' : 'Permanently delete account'}
         </button>

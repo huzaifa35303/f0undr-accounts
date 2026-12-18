@@ -30,13 +30,13 @@ export function ChangePasswordCard({
     setStatus(null);
 
     if (newPassword !== confirmPassword) {
-      setError('New passwords do not match.');
+      setError('New passwords do not match');
       return;
     }
 
     const strength = validatePasswordStrength(newPassword);
     if (!strength.valid) {
-      setError(strength.reason || 'Choose a stronger password.');
+      setError(strength.reason || 'Choose a stronger password');
       return;
     }
 
@@ -48,7 +48,7 @@ export function ChangePasswordCard({
       if (aal && aal.nextLevel === 'aal2' && aal.currentLevel !== 'aal2') {
         if (!totpCode.trim()) {
           setNeedsElevation(true);
-          setError('Enter your 6-digit authenticator code to authorize a password change.');
+          setError('Enter your 6-digit authenticator code to authorize a password change');
           setSaving(false);
           return;
         }
@@ -56,7 +56,7 @@ export function ChangePasswordCard({
         const { data: factors } = await supabase.auth.mfa.listFactors();
         const factor = factors?.totp.find((f) => f.status === 'verified');
         if (!factor) {
-          setError('No verified authenticator factor found.');
+          setError('No verified authenticator factor found');
           setSaving(false);
           return;
         }
@@ -67,7 +67,7 @@ export function ChangePasswordCard({
         });
 
         if (mfaErr) {
-          setError('Invalid authenticator code.');
+          setError('Invalid authenticator code');
           setSaving(false);
           return;
         }
@@ -84,10 +84,10 @@ export function ChangePasswordCard({
         setNewPassword('');
         setConfirmPassword('');
         setTotpCode('');
-        setStatus('Your f0undr password has been updated.');
+        setStatus('Password updated');
       }
     } catch {
-      setError('Failed to update password.');
+      setError('Failed to update password');
     } finally {
       setSaving(false);
     }
@@ -96,15 +96,15 @@ export function ChangePasswordCard({
   return (
     <section className="glass-surface rounded-2xl p-6 space-y-5" aria-labelledby="change-password-heading">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-bg-subtle text-accent">
-          <KeyRound className="h-5 w-5" aria-hidden="true" />
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-bg text-text-secondary">
+          <KeyRound size={16} strokeWidth={1.5} aria-hidden="true" />
         </div>
         <div>
-          <h2 id="change-password-heading" className="text-lg font-semibold text-text-primary">
+          <h2 id="change-password-heading" className="text-lg font-medium text-text-primary">
             Change f0undr password
           </h2>
           <p className="text-sm text-text-secondary">
-            Passwords are hashed by Supabase Auth and never readable by anyone, including admins.
+            Passwords are hashed by Supabase Auth and never readable by anyone
           </p>
         </div>
       </div>
@@ -122,8 +122,8 @@ export function ChangePasswordCard({
             minLength={10}
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            placeholder="10+ chars, upper, lower, digit"
-            className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
+            placeholder="10+ characters"
+            className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
           />
         </div>
 
@@ -139,15 +139,15 @@ export function ChangePasswordCard({
             minLength={10}
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            placeholder="Repeat new password"
-            className="w-full rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
+            placeholder="Repeat password"
+            className="h-10 w-full rounded-lg border border-border-strong bg-bg px-3.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent"
           />
         </div>
 
         {needsElevation && (
           <div className="sm:col-span-2 space-y-1.5">
             <label htmlFor="pw-totp" className="block text-sm font-medium text-text-primary">
-              Authenticator code (2FA required for password updates)
+              Authenticator code
             </label>
             <input
               id="pw-totp"
@@ -157,7 +157,7 @@ export function ChangePasswordCard({
               value={totpCode}
               onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, ''))}
               placeholder="123456"
-              className="w-full max-w-xs rounded-xl border border-border-strong bg-bg-subtle px-3.5 py-2.5 font-mono text-sm text-text-primary focus:border-accent"
+              className="h-10 w-full max-w-xs rounded-lg border border-border-strong bg-bg px-3.5 font-mono text-sm tabular-nums text-text-primary focus:border-accent"
             />
           </div>
         )}
@@ -175,7 +175,7 @@ export function ChangePasswordCard({
           <button
             type="submit"
             disabled={saving}
-            className="rounded-xl border border-border-strong bg-bg-subtle px-4 py-2 text-sm font-medium text-text-primary hover:bg-bg-hover disabled:opacity-50 transition-standard"
+            className="h-9 rounded-lg border border-border-strong bg-bg-hover px-4 text-sm font-medium text-text-primary hover:border-text-muted active:scale-[0.985] disabled:opacity-50 transition-standard"
           >
             {saving ? 'Updating...' : 'Update password'}
           </button>
