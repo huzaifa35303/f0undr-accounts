@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Check } from 'lucide-react';
+import { AccountMetrics } from './AccountMetrics';
+import { UserDirectory } from './UserDirectory';
+
 
 export interface AdminStats {
   total_users: number;
@@ -139,31 +141,7 @@ export function AdminDashboardClient({
 
   return (
     <div className="space-y-8">
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Account metrics">
-        <div className="glass-surface rounded-xl p-5 space-y-1.5">
-          <p className="text-xs text-text-secondary">Total users</p>
-          <p className="text-3xl font-medium tabular-nums text-text-primary">{stats.total_users}</p>
-          <p className="text-xs text-text-muted tabular-nums">{stats.verified_users} email verified</p>
-        </div>
-
-        <div className="glass-surface rounded-xl p-5 space-y-1.5">
-          <p className="text-xs text-text-secondary">Two-step (2FA) users</p>
-          <p className="text-3xl font-medium tabular-nums text-text-primary">{stats.mfa_enabled_users}</p>
-          <p className="text-xs text-text-muted">TOTP authenticator enrolled</p>
-        </div>
-
-        <div className="glass-surface rounded-xl p-5 space-y-1.5">
-          <p className="text-xs text-text-secondary">Active sessions</p>
-          <p className="text-3xl font-medium tabular-nums text-text-primary">{stats.active_sessions}</p>
-          <p className="text-xs text-text-muted">Connected devices</p>
-        </div>
-
-        <div className="glass-surface rounded-xl p-5 space-y-1.5">
-          <p className="text-xs text-text-secondary">Open reports</p>
-          <p className="text-3xl font-medium tabular-nums text-text-primary">{stats.open_reports}</p>
-          <p className="text-xs text-text-muted tabular-nums">{stats.total_reports} total submitted</p>
-        </div>
-      </section>
+      <AccountMetrics stats={stats} />
 
       <section className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div className="glass-surface rounded-2xl p-6 space-y-4">
@@ -286,57 +264,7 @@ export function AdminDashboardClient({
         </div>
       </section>
 
-      <section className="glass-surface rounded-2xl p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-lg font-medium text-text-primary">Registered accounts</h2>
-            <p className="text-xs text-text-secondary">
-              Shows account metadata only. Passwords and password hashes are never queried or shown.
-            </p>
-          </div>
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-success/30 bg-success-subtle px-2.5 py-1 text-xs text-success">
-            <Check size={14} strokeWidth={1.5} aria-hidden="true" />
-            Zero password exposure
-          </span>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-border-subtle text-xs text-text-secondary">
-              <tr>
-                <th className="py-2.5 pr-4 font-medium">Name</th>
-                <th className="py-2.5 pr-4 font-medium">Email</th>
-                <th className="py-2.5 pr-4 font-medium">Status</th>
-                <th className="py-2.5 pr-4 font-medium">Role</th>
-                <th className="py-2.5 font-medium">Joined</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border-subtle">
-              {initialUsers.map((u) => (
-                <tr key={u.id}>
-                  <td className="py-3 pr-4 text-text-primary font-medium">{u.displayName || '—'}</td>
-                  <td className="py-3 pr-4 font-mono text-xs text-text-secondary">{u.email}</td>
-                  <td className="py-3 pr-4">
-                    <span
-                      className={`rounded-md px-2 py-0.5 text-xs ${
-                        u.emailConfirmed
-                          ? 'bg-success-subtle text-success'
-                          : 'bg-warning-subtle text-warning'
-                      }`}
-                    >
-                      {u.emailConfirmed ? 'Verified' : 'Pending'}
-                    </span>
-                  </td>
-                  <td className="py-3 pr-4 font-mono text-xs text-text-secondary">{u.role}</td>
-                  <td className="py-3 text-xs text-text-muted tabular-nums">
-                    {new Date(u.createdAt).toLocaleDateString()}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <UserDirectory initialUsers={initialUsers} />
     </div>
   );
 }

@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --color-bg: #07080d;
-  --color-bg-subtle: #11141c;
-  --color-bg-card: #11141c;
+  --color-bg: #0b0e10;
+  --color-bg-subtle: #14181b;
+  --color-bg-card: #14181b;
   --color-bg-hover: #1a1e28;
 
   --color-border-subtle: rgba(238, 240, 245, 0.08);
@@ -13,13 +13,13 @@
 
   --color-text-primary: #eef0f5;
   --color-text-secondary: #a3a9b8;
-  --color-text-muted: #7c8497;
+  --color-text-muted: #959fa9;
 
-  --color-accent: #00e5f5;
+  --color-accent: #64e6db;
   --color-accent-subtle: rgba(0, 229, 245, 0.1);
   --color-accent-glow: rgba(0, 229, 245, 0.18);
 
-  --color-danger: #e5484d;
+  --color-danger: #ff858b;
   --color-danger-subtle: rgba(229, 72, 77, 0.12);
 
   --color-success: #4cc38a;
@@ -56,13 +56,13 @@ body {
 }
 
 .btn-primary {
-  background-color: var(--color-text-primary);
+  background-color: var(--color-accent);
   color: var(--color-bg);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #ffffff;
+  background-color: #96f4eb;
 }
 
 .btn-primary:active:not(:disabled) {
@@ -77,5 +77,25 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.settings-sections > div {
+  scroll-margin-top: 8rem;
+}
+
+.settings-sections > div:target {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 1rem;
+}
+
+input:not([type="checkbox"]):not([type="file"]), select {
+  min-height: 44px;
+}
+
+@media (max-width: 640px) {
+  input, textarea, select {
+    font-size: 16px !important;
   }
 }

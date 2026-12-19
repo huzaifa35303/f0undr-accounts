@@ -1,3 +1,4 @@
+import { readFields } from '@/lib/requestBody';
 import { NextResponse, type NextRequest } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -17,7 +18,8 @@ interface RecordAttemptRow {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = (await request.json()) as { email?: string; password?: string };
+    const body = await readFields(request, { email: 'string', password: 'string' });
+    if (!body) return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
     const email = (body.email ?? '').trim().toLowerCase();
     const password = body.password ?? '';
 
@@ -51,6 +53,9 @@ export async function POST(request: NextRequest) {
 
       const acctLimit = (Array.isArray(acctRes.data) ? acctRes.data[0] : null) as RateLimitRow | null;
       const ipLimit = (Array.isArray(ipRes.data) ? ipRes.data[0] : null) as RateLimitRow | null;
+      if (acctRes.error || ipRes.error || !acctLimit || !ipLimit) {
+        return NextResponse.json({ error: 'Sign-in is temporarily unavailable. Please try again.' }, { status: 503 });
+      }
       const blocked =
         (acctLimit && !acctLimit.allowed ? acctLimit : null) ??
         (ipLimit && !ipLimit.allowed ? ipLimit : null);

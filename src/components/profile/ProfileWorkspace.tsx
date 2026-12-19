@@ -36,30 +36,49 @@ export function ProfileWorkspace({
   );
 
   return (
-    <div className="space-y-6">
-      <ProfileIdentityCard
-        userId={userId}
-        email={email}
-        emailVerified={emailVerified}
-        initialDisplayName={displayName}
-        initialAvatarUrl={avatarUrl}
-      />
+    <div className="grid items-start gap-8 lg:grid-cols-[210px_minmax(0,1fr)]">
+      <nav aria-label="Settings sections" className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-text-secondary lg:sticky lg:top-24 lg:flex-col">
+        {Object.entries({ profile: 'Profile', password: 'Password', verification: 'Two-step verification', devices: 'Devices', apps: 'Connected apps', delete: 'Delete account' }).map(([id, title]) => (
+          <a key={id} href={'#' + id} className="hover:text-accent">{title}</a>
+        ))}
+      </nav>
+      <div className="settings-sections min-w-0 space-y-6">
+        <div id="profile">
+          <ProfileIdentityCard
+            userId={userId}
+            email={email}
+            emailVerified={emailVerified}
+            initialDisplayName={displayName}
+            initialAvatarUrl={avatarUrl}
+          />
+        </div>
 
-      <ChangePasswordCard hasVerifiedMfa={hasVerifiedMfa} initialAal={initialAal} />
+        <div id="password">
+          <ChangePasswordCard hasVerifiedMfa={hasVerifiedMfa} initialAal={initialAal} />
+        </div>
 
-      <TwoStepMfaCard
-        initialFactors={initialFactors}
-        onFactorsChanged={setHasVerifiedMfa}
-      />
+        <div id="verification">
+          <TwoStepMfaCard
+            initialFactors={initialFactors}
+            onFactorsChanged={setHasVerifiedMfa}
+          />
+        </div>
 
-      <DevicesCard
-        initialSessions={initialSessions}
-        currentSessionId={currentSessionId}
-      />
+        <div id="devices">
+          <DevicesCard
+            initialSessions={initialSessions}
+            currentSessionId={currentSessionId}
+          />
+        </div>
 
-      <ConnectedAppsCard />
+        <div id="apps">
+          <ConnectedAppsCard />
+        </div>
 
-      <DeleteAccountCard hasVerifiedMfa={hasVerifiedMfa} />
+        <div id="delete">
+          <DeleteAccountCard hasVerifiedMfa={hasVerifiedMfa} />
+        </div>
+      </div>
     </div>
   );
 }

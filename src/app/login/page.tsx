@@ -122,9 +122,6 @@ function LoginForm() {
               <h1 className="text-2xl font-medium tracking-tight text-text-primary">
                 Sign in to f0undr
               </h1>
-              <p className="text-sm text-text-secondary">
-                Use your f0undr Account email and password
-              </p>
             </div>
 
             <GoogleAuthButton nextPath={nextPath} />
@@ -158,7 +155,7 @@ function LoginForm() {
                     f0undr password
                   </label>
                   <Link href="/forgot-password" className="text-xs text-text-secondary hover:text-text-primary">
-                    Forgot password
+                    Forgot password?
                   </Link>
                 </div>
                 <div className="relative">
@@ -274,7 +271,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex-1 flex flex-col">
       <Navbar />
       <main className="flex-1 flex items-center justify-center">
         <Suspense fallback={<div className="text-sm text-text-secondary">Loading...</div>}>

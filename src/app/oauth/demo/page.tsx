@@ -45,7 +45,7 @@ export default async function OAuthDemoPage() {
 </button>`;
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex-1 flex flex-col">
       <Navbar userEmail={userEmail} isAdmin={isAdmin} />
       <main className="mx-auto w-full max-w-container flex-1 px-4 py-10 sm:px-6 space-y-8">
         <div className="space-y-1">

@@ -47,11 +47,11 @@ export function CookieConsent() {
     <div
       role="region"
       aria-label="Cookie notice"
-      className="fixed bottom-4 right-4 left-4 z-40 mx-auto max-w-sm sm:left-auto"
+      className="border-b border-border-subtle bg-bg-subtle"
     >
-      <div className="glass-surface rounded-xl p-4 space-y-3">
+      <div className="mx-auto flex max-w-container items-center justify-between gap-4 px-4 py-2 sm:px-6">
         <p className="text-xs leading-relaxed text-text-secondary">
-          f0undr Accounts uses strictly necessary cookies for sign-in and session security. No ad or tracking cookies are used.{' '}
+          We use essential cookies to keep you signed in.{' '}
           <Link href="/cookie-policy" className="text-text-primary underline underline-offset-2 hover:text-accent">
             Cookie Policy
           </Link>
@@ -60,7 +60,7 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={acknowledge}
-            className="rounded-lg border border-border-strong bg-bg-hover px-3 py-1.5 text-xs font-medium text-text-primary hover:border-text-secondary active:scale-[0.985] transition-standard"
+            className="whitespace-nowrap rounded-lg border border-border-strong bg-bg-hover px-3 py-1.5 text-xs font-medium text-text-primary hover:border-text-secondary active:scale-[0.985] transition-standard"
           >
             Got it
           </button>

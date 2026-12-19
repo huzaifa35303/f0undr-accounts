@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Copy, Check, ShieldCheck, Trash2 } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
+import { AuthenticatorEnrollment } from './AuthenticatorEnrollment';
+import { AuthenticatorList } from './AuthenticatorList';
 import { createClient } from '@/lib/supabase/client';
 
 export interface MfaFactorSummary {
@@ -237,73 +239,19 @@ export function TwoStepMfaCard({
       </div>
 
       {verifiedFactors.length > 0 && (
-        <ul className="space-y-2.5">
-          {verifiedFactors.map((factor) => (
-            <li
-              key={factor.id}
-              className="rounded-lg border border-border-subtle bg-bg px-4 py-3 space-y-3"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="text-sm font-medium text-text-primary">{factor.friendlyName}</p>
-                  <p className="text-xs text-text-muted tabular-nums">
-                    Added {new Date(factor.createdAt).toLocaleDateString()}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => handleRemoveFactor(factor.id)}
-                  disabled={loading}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle px-3 text-xs text-text-secondary hover:border-danger/40 hover:text-danger transition-standard"
-                >
-                  <Trash2 size={14} strokeWidth={1.5} aria-hidden="true" />
-                  <span>Remove</span>
-                </button>
-              </div>
-
-              {pendingRemoveFactorId === factor.id && (
-                <form
-                  onSubmit={handleConfirmRemoveWithCode}
-                  className="flex flex-wrap items-end gap-2.5 border-t border-border-subtle pt-3"
-                >
-                  <div className="space-y-1">
-                    <label htmlFor={`remove-totp-${factor.id}`} className="block text-xs text-text-secondary">
-                      Enter 6-digit code to confirm removal
-                    </label>
-                    <input
-                      id={`remove-totp-${factor.id}`}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={6}
-                      required
-                      value={removeCode}
-                      onChange={(e) => setRemoveCode(e.target.value.replace(/\D/g, ''))}
-                      placeholder="123456"
-                      className="h-9 w-36 rounded-lg border border-border-strong bg-bg-subtle px-3 font-mono text-sm tabular-nums text-text-primary focus:border-accent"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={loading || removeCode.length !== 6}
-                    className="h-9 rounded-lg border border-danger/50 bg-danger-subtle px-3.5 text-xs font-medium text-danger hover:bg-danger/20 disabled:opacity-40 transition-standard"
-                  >
-                    {loading ? 'Removing...' : 'Confirm remove'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPendingRemoveFactorId(null);
-                      setRemoveCode('');
-                    }}
-                    className="h-9 rounded-lg border border-border-subtle px-3 text-xs text-text-secondary hover:text-text-primary"
-                  >
-                    Cancel
-                  </button>
-                </form>
-              )}
-            </li>
-          ))}
-        </ul>
+        <AuthenticatorList
+          verifiedFactors={verifiedFactors}
+          pendingRemoveFactorId={pendingRemoveFactorId}
+          loading={loading}
+          removeCode={removeCode}
+          setRemoveCode={setRemoveCode}
+          handleRemoveFactor={handleRemoveFactor}
+          handleConfirmRemoveWithCode={handleConfirmRemoveWithCode}
+          cancelRemoval={() => {
+            setPendingRemoveFactorId(null);
+            setRemoveCode('');
+          }}
+        />
       )}
 
       {!enrolling ? (
@@ -332,68 +280,17 @@ export function TwoStepMfaCard({
           </button>
         </div>
       ) : (
-        <form onSubmit={handleVerifyEnrollment} className="space-y-4 rounded-xl border border-border-strong bg-bg p-4">
-          <div className="grid gap-5 sm:grid-cols-[160px_minmax(0,1fr)] items-center">
-            {qrDataUri && (
-              <div className="mx-auto rounded-lg bg-white p-2.5">
-                <img src={qrDataUri} alt="Authenticator QR code" className="h-36 w-36" />
-              </div>
-            )}
-            <div className="space-y-3">
-              <p className="text-sm font-medium text-text-primary">
-                1. Scan this QR code in your authenticator app
-              </p>
-              {secret && (
-                <div className="flex items-center gap-2">
-                  <code className="flex-1 truncate rounded-lg border border-border-subtle bg-bg-subtle px-3 py-1.5 font-mono text-xs text-text-secondary">
-                    {secret}
-                  </code>
-                  <button
-                    type="button"
-                    onClick={copySecret}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-border-strong px-2.5 text-xs text-text-primary hover:bg-bg-hover"
-                  >
-                    {copied ? <Check size={14} strokeWidth={1.5} className="text-success" /> : <Copy size={14} strokeWidth={1.5} />}
-                    <span>{copied ? 'Copied' : 'Copy'}</span>
-                  </button>
-                </div>
-              )}
-
-              <div className="space-y-1.5">
-                <label htmlFor="enroll-code" className="block text-xs font-medium text-text-secondary">
-                  2. Enter the 6-digit code to activate
-                </label>
-                <div className="flex flex-wrap gap-2">
-                  <input
-                    id="enroll-code"
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={6}
-                    required
-                    value={verifyCode}
-                    onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, ''))}
-                    placeholder="123456"
-                    className="h-9 w-36 rounded-lg border border-border-strong bg-bg-subtle px-3.5 font-mono text-sm tabular-nums text-text-primary focus:border-accent"
-                  />
-                  <button
-                    type="submit"
-                    disabled={loading || verifyCode.length !== 6}
-                    className="btn-primary h-9 rounded-lg px-4 text-sm font-medium disabled:opacity-50 transition-standard"
-                  >
-                    {loading ? 'Verifying...' : 'Activate'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleCancelEnroll}
-                    className="h-9 rounded-lg border border-border-subtle px-3 text-xs text-text-secondary hover:text-text-primary"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </form>
+        <AuthenticatorEnrollment
+          qrDataUri={qrDataUri}
+          secret={secret}
+          copied={copied}
+          loading={loading}
+          verifyCode={verifyCode}
+          setVerifyCode={setVerifyCode}
+          copySecret={copySecret}
+          handleVerifyEnrollment={handleVerifyEnrollment}
+          handleCancelEnroll={handleCancelEnroll}
+        />
       )}
 
       {status && <p className="text-xs text-success">{status}</p>}

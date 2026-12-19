@@ -104,7 +104,7 @@ function VerifyEmailContent() {
 
 export default function VerifyEmailPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex-1 flex flex-col">
       <Navbar />
       <main className="flex-1 flex items-center justify-center">
         <Suspense fallback={<div className="text-sm text-text-secondary">Loading...</div>}>

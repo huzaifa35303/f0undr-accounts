@@ -1,3 +1,4 @@
+import { readFields } from '@/lib/requestBody';
 import { NextResponse, type NextRequest } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 
@@ -42,11 +43,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const body = (await request.json()) as {
-    category?: string;
-    subject?: string;
-    description?: string;
-  };
+  const body = await readFields(request, { category: 'string', subject: 'string', description: 'string' });
+  if (!body) return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
 
   const category = body.category ?? 'other';
   const subject = (body.subject ?? '').trim();

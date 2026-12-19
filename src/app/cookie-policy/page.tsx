@@ -28,7 +28,7 @@ export default async function CookiePolicyPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex-1 flex flex-col">
       <Navbar userEmail={userEmail} isAdmin={isAdmin} />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6 space-y-8">
         <div className="space-y-2">

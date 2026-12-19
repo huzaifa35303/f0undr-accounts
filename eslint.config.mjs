@@ -13,8 +13,29 @@ const eslintConfig = [
   ...nextVitals,
   ...nextTypescript,
   {
+    plugins: {
+      project: {
+        rules: {
+          'no-comments': {
+            create(context) {
+              return {
+                Program() {
+                  for (const comment of context.sourceCode.getAllComments()) {
+                    context.report({
+                      loc: comment.loc,
+                      message: 'Keep explanations in documentation, not source comments.',
+                    });
+                  }
+                },
+              };
+            },
+          },
+        },
+      },
+    },
     rules: {
       '@next/next/no-img-element': 'off',
+      'project/no-comments': 'error',
     },
     settings: {
       next: {

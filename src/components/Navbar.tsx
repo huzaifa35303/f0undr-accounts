@@ -29,17 +29,17 @@ export function Navbar({ userEmail, isAdmin }: NavbarProps) {
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border-subtle bg-bg/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-14 max-w-container items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-border-subtle bg-bg">
+      <div className="mx-auto flex min-h-16 flex-wrap py-3 max-w-container items-center justify-between gap-2 px-4 sm:px-6">
         <Link
           href={userEmail ? '/profile' : '/'}
           className="inline-flex items-center gap-2.5 text-text-primary hover:opacity-90 transition-standard"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-accent/30 bg-accent-subtle text-accent font-mono text-xs font-medium">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent text-bg font-mono text-sm font-semibold">
             f0
           </span>
-          <span className="text-[15px] font-medium tracking-tight">
-            f0undr <span className="text-text-secondary font-normal">Accounts</span>
+          <span className="text-lg font-semibold tracking-tight">
+            f0undr <span className="hidden sm:inline text-text-secondary font-normal">Accounts</span>
           </span>
         </Link>
 
@@ -48,20 +48,20 @@ export function Navbar({ userEmail, isAdmin }: NavbarProps) {
             <>
               <Link href="/profile" className={navLinkClass(pathname === '/profile')}>
                 <User size={16} strokeWidth={1.5} aria-hidden="true" />
-                <span className="hidden sm:inline">Profile</span>
+                <span className="sr-only sm:not-sr-only">Profile</span>
               </Link>
               <Link href="/reports" className={navLinkClass(pathname === '/reports')}>
                 <Flag size={16} strokeWidth={1.5} aria-hidden="true" />
-                <span className="hidden sm:inline">Reports</span>
+                <span className="sr-only sm:not-sr-only">Reports</span>
               </Link>
               <Link href="/oauth/demo" className={navLinkClass(pathname.startsWith('/oauth'))}>
                 <LockKeyhole size={16} strokeWidth={1.5} aria-hidden="true" />
-                <span className="hidden md:inline">OAuth SDK</span>
+                <span className="sr-only md:not-sr-only">OAuth SDK</span>
               </Link>
               {isAdmin && (
                 <Link href="/admin" className={navLinkClass(pathname.startsWith('/admin'))}>
                   <Shield size={16} strokeWidth={1.5} aria-hidden="true" />
-                  <span>Admin</span>
+                  <span className="sr-only sm:not-sr-only">Admin</span>
                 </Link>
               )}
               <button
@@ -70,7 +70,7 @@ export function Navbar({ userEmail, isAdmin }: NavbarProps) {
                 className="inline-flex h-8 items-center gap-2 rounded-lg border border-border-subtle px-2.5 text-sm text-text-secondary hover:border-border-strong hover:text-text-primary active:scale-[0.985] transition-standard"
               >
                 <LogOut size={16} strokeWidth={1.5} aria-hidden="true" />
-                <span className="hidden sm:inline">Sign out</span>
+                <span className="sr-only sm:not-sr-only">Sign out</span>
               </button>
             </>
           ) : (
@@ -79,7 +79,7 @@ export function Navbar({ userEmail, isAdmin }: NavbarProps) {
                 href="/login"
                 className="inline-flex h-8 items-center px-3 text-sm text-text-secondary hover:text-text-primary transition-standard"
               >
-                Log in
+                Sign in
               </Link>
               <Link
                 href="/signup"

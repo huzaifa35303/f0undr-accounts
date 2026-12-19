@@ -1,10 +1,12 @@
+import { readFields } from '@/lib/requestBody';
 import { NextResponse, type NextRequest } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 
 export async function POST(request: NextRequest) {
   try {
-    const body = (await request.json()) as { email?: string };
+    const body = await readFields(request, { email: 'string' });
+    if (!body) return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
     const email = (body.email ?? '').trim().toLowerCase();
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

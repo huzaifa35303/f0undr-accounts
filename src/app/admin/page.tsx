@@ -26,7 +26,7 @@ export default async function AdminPage() {
 
   if (profile?.role !== 'admin') {
     return (
-      <div className="min-h-screen flex flex-col">
+      <div className="flex-1 flex flex-col">
         <Navbar userEmail={user.email} isAdmin={false} />
         <main className="mx-auto flex w-full max-w-md flex-1 items-center justify-center px-4">
           <div className="glass-surface rounded-2xl p-6 text-center space-y-4">
@@ -50,7 +50,7 @@ export default async function AdminPage() {
   const { stats, reports, users } = await fetchAdminOverviewData(supabase);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex-1 flex flex-col">
       <Navbar userEmail={user.email} isAdmin />
       <main className="mx-auto w-full max-w-container flex-1 px-4 py-10 sm:px-6 space-y-6">
         <div className="space-y-1">

@@ -1,3 +1,4 @@
+import { readFields } from '@/lib/requestBody';
 import { NextResponse, type NextRequest } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { fetchAdminOverviewData } from '@/lib/adminData';
@@ -39,11 +40,8 @@ export async function PATCH(request: NextRequest) {
   if ('error' in auth && auth.error) return auth.error;
 
   const { supabase, user } = auth;
-  const body = (await request.json()) as {
-    reportId?: string;
-    status?: 'open' | 'investigating' | 'resolved' | 'dismissed';
-    adminNotes?: string;
-  };
+  const body = await readFields(request, { reportId: 'string', status: 'string', adminNotes: 'string' });
+  if (!body) return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
 
   if (!body.reportId || !body.status) {
     return NextResponse.json({ error: 'reportId and status are required.' }, { status: 400 });

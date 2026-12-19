@@ -1,10 +1,12 @@
+import { readFields } from '@/lib/requestBody';
 import { NextResponse, type NextRequest } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 
 export async function POST(request: NextRequest) {
   try {
-    const body = (await request.json()) as { confirmation?: string };
+    const body = await readFields(request, { confirmation: 'string' });
+    if (!body) return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
     if (body.confirmation !== 'DELETE') {
       return NextResponse.json(
         { error: 'Type DELETE to permanently delete your f0undr Account.' },
@@ -23,7 +25,10 @@ export async function POST(request: NextRequest) {
     }
 
     const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (aal && aal.nextLevel === 'aal2' && aal.currentLevel !== 'aal2') {
+    if (!aal) {
+      return NextResponse.json({ error: 'Could not verify your session.' }, { status: 503 });
+    }
+    if (aal.nextLevel === 'aal2' && aal.currentLevel !== 'aal2') {
       return NextResponse.json(
         {
           error:

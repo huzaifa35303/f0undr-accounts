@@ -48,17 +48,14 @@ export default async function ProfilePage() {
     : [];
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex-1 flex flex-col">
       <Navbar userEmail={user.email} isAdmin={profile?.role === 'admin'} />
 
       <main className="mx-auto w-full max-w-container flex-1 px-4 py-10 sm:px-6">
         <div className="mb-8 space-y-1">
           <h1 className="text-3xl font-medium tracking-tight text-text-primary">
-            Account &amp; Security
+            Account settings
           </h1>
-          <p className="text-sm text-text-secondary">
-            Manage your f0undr identity, password, two-step authenticator, and active devices
-          </p>
         </div>
 
         <ProfileWorkspace

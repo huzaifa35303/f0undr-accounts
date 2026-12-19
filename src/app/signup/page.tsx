@@ -77,18 +77,15 @@ function SignUpForm() {
       <div className="glass-surface rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="space-y-1">
           <h1 className="text-2xl font-medium tracking-tight text-text-primary">
-            Create your f0undr Account
+            Create your account
           </h1>
-          <p className="text-sm text-text-secondary">
-            Name, email, and a dedicated f0undr password
-          </p>
         </div>
 
         <GoogleAuthButton nextPath={nextPath} label="Sign up with Google" />
 
         <div className="relative flex items-center py-1">
           <div className="flex-grow border-t border-border-subtle" />
-          <span className="mx-3 text-xs text-text-muted">or use any email</span>
+          <span className="mx-3 text-xs text-text-muted">or with email</span>
           <div className="flex-grow border-t border-border-subtle" />
         </div>
 
@@ -236,7 +233,7 @@ function SignUpForm() {
 
 export default function SignUpPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex-1 flex flex-col">
       <Navbar />
       <main className="flex-1 flex items-center justify-center">
         <Suspense fallback={<div className="text-sm text-text-secondary">Loading...</div>}>

@@ -58,10 +58,11 @@ In **Supabase Dashboard → Authentication**:
    - Set **Authorization Path / URL** to `http://localhost:3005/oauth/consent` (or `https://accounts.f0undrteam.site/oauth/consent` in production).
 
 ### 4. Configure Environment Variables & Run Locally
+Copy `.env.example` to `.env.local`, then fill in the Supabase credentials and `NEXT_PUBLIC_SITE_URL`. Keep `SUPABASE_SERVICE_ROLE_KEY` server-only and set `RATE_LIMIT_SALT` to a random secret of at least 32 characters for hashing login rate-limit identifiers.
+
 ```bash
 cd f0undr-accounts
 cp .env.example .env.local
-# Fill in NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, RATE_LIMIT_SALT
 npm install
 npm run dev
 ```
