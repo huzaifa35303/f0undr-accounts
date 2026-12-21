@@ -1,3 +1,4 @@
+import { allowMail, deliverLink, directMail } from '@/lib/accountMail';
 import { readFields } from '@/lib/requestBody';
 import { NextResponse, type NextRequest } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
@@ -15,6 +16,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (directMail) {
+      if (!await allowMail(request, email)) return Response.json({ error: 'Too many requests. Try again later.' }, { status: 429 });
+      await deliverLink(email, { type: 'recovery' });
+      return Response.json({ ok: true });
+    }
     const siteUrl =
       process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
     const supabase = await createClient();

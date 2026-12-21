@@ -1,3 +1,4 @@
+import { allowMail, deliverLink, directMail } from '@/lib/accountMail';
 import { readFields } from '@/lib/requestBody';
 import { NextResponse, type NextRequest } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
@@ -16,6 +17,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (directMail) {
+      if (!await allowMail(request, email)) return Response.json({ error: 'Too many requests. Try again later.' }, { status: 429 });
+      const admin = createAdminClient().auth.admin;
+      for (let page = 1; ; page++) {
+        const { data, error } = await admin.listUsers({ page, perPage: 200 });
+        if (error) throw error;
+        const existing = data.users.find(u => u.email?.toLowerCase() === email);
+        if (existing && !existing.email_confirmed_at) {
+          if (!await deliverLink(email, { type: 'resend' })) throw Error('Confirmation unavailable');
+        }
+        if (existing || !data.nextPage) break;
+      }
+      return Response.json({ ok: true });
+    }
     if (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY) {
       try {
         const admin = createAdminClient();
