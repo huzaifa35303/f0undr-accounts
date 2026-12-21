@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { KeyRound } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { usePasswordEmail } from '@/components/usePasswordEmail';
 import { validatePasswordStrength } from '@/lib/security';
 
 interface ChangePasswordCardProps {
@@ -16,6 +17,7 @@ export function ChangePasswordCard({
 }: ChangePasswordCardProps) {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const emailCheck = usePasswordEmail();
   const [totpCode, setTotpCode] = useState('');
   const [needsElevation, setNeedsElevation] = useState(
     hasVerifiedMfa && initialAal !== 'aal2'
@@ -74,12 +76,13 @@ export function ChangePasswordCard({
         setNeedsElevation(false);
       }
 
-      const { error: updateErr } = await supabase.auth.updateUser({
-        password: newPassword,
-      });
-
-      if (updateErr) {
-        setError(updateErr.message);
+      const result = await emailCheck.submit(newPassword);
+      if (!result.done && !result.error) {
+        setSaving(false);
+        return;
+      }
+      if (result.error) {
+        setError(result.error);
       } else {
         setNewPassword('');
         setConfirmPassword('');
@@ -104,7 +107,7 @@ export function ChangePasswordCard({
             Change f0undr password
           </h2>
           <p className="text-sm text-text-secondary">
-            Passwords are hashed by Supabase Auth and never readable by anyone
+            Verify your email before saving a new password.
           </p>
         </div>
       </div>
@@ -144,6 +147,7 @@ export function ChangePasswordCard({
           />
         </div>
 
+        {emailCheck.field}
         {needsElevation && (
           <div className="sm:col-span-2 space-y-1.5">
             <label htmlFor="pw-totp" className="block text-sm font-medium text-text-primary">
@@ -177,7 +181,7 @@ export function ChangePasswordCard({
             disabled={saving}
             className="h-9 rounded-lg border border-border-strong bg-bg-hover px-4 text-sm font-medium text-text-primary hover:border-text-muted active:scale-[0.985] disabled:opacity-50 transition-standard"
           >
-            {saving ? 'Updating...' : 'Update password'}
+            {saving ? 'Please wait…' : emailCheck.label}
           </button>
         </div>
       </form>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Navbar } from '@/components/Navbar';
 import { createClient } from '@/lib/supabase/client';
+import { usePasswordEmail } from '@/components/usePasswordEmail';
 import { validatePasswordStrength } from '@/lib/security';
 
 export default function ResetPasswordPage() {
@@ -13,6 +14,7 @@ export default function ResetPasswordPage() {
   const [confirm, setConfirm] = useState('');
   const [hasSession, setHasSession] = useState<boolean | null>(null);
   const [needsMfa, setNeedsMfa] = useState(false);
+  const emailCheck = usePasswordEmail();
   const [totpCode, setTotpCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -87,9 +89,13 @@ export default function ResetPasswordPage() {
         }
       }
 
-      const { error: updateErr } = await supabase.auth.updateUser({ password });
-      if (updateErr) {
-        setError(updateErr.message);
+      const result = await emailCheck.submit(password);
+      if (!result.done && !result.error) {
+        setLoading(false);
+        return;
+      }
+      if (result.error) {
+        setError(result.error);
         setLoading(false);
         return;
       }
@@ -192,6 +198,7 @@ export default function ResetPasswordPage() {
                   />
                 </div>
 
+                {emailCheck.field}
                 {message && (
                   <p className="rounded-lg border border-success/40 bg-success-subtle px-3.5 py-2.5 text-sm text-success">
                     {message}
@@ -208,7 +215,7 @@ export default function ResetPasswordPage() {
                   disabled={loading}
                   className="btn-primary h-10 w-full rounded-lg px-4 text-sm font-medium disabled:opacity-50 transition-standard"
                 >
-                  {loading ? 'Updating...' : 'Save new password'}
+                  {loading ? 'Please wait…' : emailCheck.label}
                 </button>
               </form>
             </>
