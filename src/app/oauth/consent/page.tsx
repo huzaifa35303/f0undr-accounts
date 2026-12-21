@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Check, LockKeyhole, ShieldAlert } from 'lucide-react';
+import { AccountChooser } from '@/components/AccountChooser';
 import { Navbar } from '@/components/Navbar';
 import { createClient } from '@/lib/supabase/client';
 
@@ -135,7 +136,7 @@ function OAuthConsentContent() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md px-4 py-12">
+    <div className="mx-auto w-full max-w-lg px-4 py-12">
       <div className="glass-surface rounded-2xl p-6 sm:p-8 space-y-6">
         {loading ? (
           <p className="text-sm text-text-secondary">Checking authorization request...</p>
@@ -160,7 +161,7 @@ function OAuthConsentContent() {
                 <LockKeyhole size={18} strokeWidth={1.5} aria-hidden="true" />
               </div>
               <h1 className="text-2xl font-medium tracking-tight text-text-primary">
-                Sign in to {details.clientName}
+                Continue to {details.clientName}
               </h1>
               <p className="text-sm text-text-secondary">
                 Signed in as <strong className="text-text-primary font-medium">{details.userEmail}</strong>
@@ -182,7 +183,7 @@ function OAuthConsentContent() {
             </div>
 
             <p className="text-xs text-text-muted break-all">
-              Redirect destination: <span className="font-mono">{details.redirectUri}</span>
+              Your password stays with f0undr Accounts. Continue to <strong>{new URL(details.redirectUri).hostname}</strong>.
             </p>
 
             <div className="grid grid-cols-2 gap-3">
@@ -192,7 +193,7 @@ function OAuthConsentContent() {
                 disabled={submitting}
                 className="h-10 rounded-lg border border-border-strong bg-bg-hover px-4 text-sm font-medium text-text-primary hover:border-text-muted disabled:opacity-50 transition-standard"
               >
-                Deny
+                Cancel
               </button>
               <button
                 type="button"
@@ -200,7 +201,7 @@ function OAuthConsentContent() {
                 disabled={submitting}
                 className="btn-primary h-10 rounded-lg px-4 text-sm font-medium disabled:opacity-50 transition-standard"
               >
-                {submitting ? 'Authorizing...' : 'Allow access'}
+                {submitting ? 'Authorizing...' : 'Continue'}
               </button>
             </div>
           </>
@@ -216,7 +217,7 @@ export default function OAuthConsentPage() {
       <Navbar />
       <main className="flex-1 flex items-center justify-center">
         <Suspense fallback={<div className="text-sm text-text-secondary">Loading...</div>}>
-          <OAuthConsentContent />
+          <AccountChooser><OAuthConsentContent /></AccountChooser>
         </Suspense>
       </main>
     </div>

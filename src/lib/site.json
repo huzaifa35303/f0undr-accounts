@@ -1,0 +1,94 @@
+{
+  "name": "f0undr Accounts",
+  "logo": "/apple-icon.png",
+  "tag": "One login for f0undr",
+  "description": "Sign in to f0undr, reset your password, set up two-step verification and manage the devices and apps connected to your account.",
+  "topics": [
+    [
+      "sign-in",
+      "Sign in",
+      "Use your f0undr email and password or continue with Google.",
+      "If a service asks you to choose an account, select the email you want to use. On a shared browser, leave the remember option unchecked.",
+      "If you use an authenticator, enter its current code when prompted. Check the app name and requested access before you continue.",
+      "/login",
+      "Sign in"
+    ],
+    [
+      "create-account",
+      "Create an account",
+      "Register a name and email for your f0undr services.",
+      "Choose a unique password with at least ten characters, uppercase and lowercase letters, and a number. Read the terms before creating the account.",
+      "Open the confirmation email in your inbox. If you started from Drive, follow the link back to finish authorizing Drive.",
+      "/signup",
+      "Create account"
+    ],
+    [
+      "password-recovery",
+      "Reset your password",
+      "Recover access by verifying the email address on your account.",
+      "Request a reset email and open the newest link. If the link expired, request a new one and check your spam folder.",
+      "Choose a fresh password, then enter the one-time email code when prompted. An authenticator code may also be required if you enabled two-step verification.",
+      "/forgot-password",
+      "Request reset email"
+    ],
+    [
+      "two-step-verification",
+      "Two-step verification",
+      "Add an authenticator app to protect your sign-in.",
+      "Open Verification in your profile. Set up an authenticator on a device you control and scan the setup code privately.",
+      "Enter the current code to confirm setup. Keep access to your authenticator when you change phones and review your methods before retiring the old device.",
+      "/profile#verification",
+      "Manage verification"
+    ],
+    [
+      "devices",
+      "Signed-in devices",
+      "Review your active sessions and sign out devices you no longer use.",
+      "Open Devices in your profile. Check the browser and device details against the computers and phones you use.",
+      "Sign out any session you don’t recognize. If someone else may know your password, change it and review your verification methods.",
+      "/profile#devices",
+      "Review devices"
+    ],
+    [
+      "connected-apps",
+      "Connected apps",
+      "Check which applications have access to your f0undr account.",
+      "Open Connected apps and look for the service you want to review. Check its permissions before deciding whether to keep access.",
+      "Remove access for apps you no longer use. Revoking access does not erase information already stored by the other service.",
+      "/profile#apps",
+      "Review apps"
+    ]
+  ],
+  "faq": [
+    [
+      "Can I use f0undr Accounts to open Drive?",
+      "Yes. Choose Continue with f0undr in Drive, select your account and review the permissions."
+    ],
+    [
+      "What if I forget my password?",
+      "Request a password reset email and follow the verification steps. Use the latest link you received."
+    ],
+    [
+      "Can I sign out another device?",
+      "Yes. Open Devices in your profile and sign out the session you no longer use."
+    ]
+  ],
+  "extra": [
+    "login",
+    "signup",
+    "forgot-password",
+    "privacy",
+    "terms",
+    "cookie-policy"
+  ],
+  "hidden": [
+    "/admin",
+    "/profile",
+    "/reports",
+    "/oauth/",
+    "/reset-password",
+    "/verify-email",
+    "/auth/"
+  ],
+  "site": "https://accounts.f0undrteam.site"
+}

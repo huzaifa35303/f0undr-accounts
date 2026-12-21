@@ -70,7 +70,7 @@ type Link = { type: 'signup'; password: string; displayName: string } |
 export async function deliverLink(email: string, purpose: Link, next = '/profile') {
   const admin = createAdminClient().auth.admin;
   const result = await admin.generateLink(purpose.type === 'signup'
-    ? { type: 'signup', email, password: purpose.password, options: { data: { display_name: purpose.displayName } } }
+    ? { type: 'signup', email, password: purpose.password, options: { data: { display_name: purpose.displayName, name: purpose.displayName } } }
     : { type: purpose.type === 'recovery' ? 'recovery' : 'magiclink', email });
   if (result.error || !result.data?.properties) return false;
   const { properties, user } = result.data;

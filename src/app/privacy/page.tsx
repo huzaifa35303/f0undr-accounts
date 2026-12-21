@@ -3,6 +3,7 @@ import { Navbar } from '@/components/Navbar';
 import { createClient } from '@/lib/supabase/server';
 
 export const metadata = {
+  alternates: { canonical: "/privacy" },
   title: 'Privacy Policy',
   description: 'How f0undr Accounts collects, protects, and lets you delete your data.',
 };

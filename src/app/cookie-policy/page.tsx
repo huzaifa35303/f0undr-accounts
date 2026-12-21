@@ -2,6 +2,7 @@ import { Navbar } from '@/components/Navbar';
 import { createClient } from '@/lib/supabase/server';
 
 export const metadata = {
+  alternates: { canonical: "/cookie-policy" },
   title: 'Cookie Policy',
   description: 'Strictly necessary session cookies used by f0undr Accounts.',
 };

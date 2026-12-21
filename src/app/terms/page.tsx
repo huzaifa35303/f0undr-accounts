@@ -3,6 +3,7 @@ import { Navbar } from '@/components/Navbar';
 import { createClient } from '@/lib/supabase/server';
 
 export const metadata = {
+  alternates: { canonical: "/terms" },
   title: 'Terms of Service',
   description: 'Terms governing use of f0undr Accounts and Sign in with f0undr.',
 };

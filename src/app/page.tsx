@@ -1,7 +1,11 @@
+import { PublicGuides } from "@/components/PublicGuides";
+import { graph, homeMetadata } from "@/lib/publicSite";
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Fingerprint, MonitorSmartphone, Blocks, KeyRound } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { Navbar } from '@/components/Navbar';
+
+export const metadata = homeMetadata;
 
 const settings = [
   { id: 'password', label: 'Change password', icon: KeyRound },
@@ -62,6 +66,8 @@ export default async function HomePage() {
           })}
         </nav>
       </main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
+      <PublicGuides />
     </div>
   );
 }

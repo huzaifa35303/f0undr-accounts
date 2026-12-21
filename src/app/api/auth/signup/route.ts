@@ -68,6 +68,7 @@ export async function POST(request: NextRequest) {
         emailRedirectTo: callbackUrl.toString(),
         data: {
           display_name: displayName,
+          name: displayName,
         },
       },
     });

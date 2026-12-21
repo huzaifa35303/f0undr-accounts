@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Eye, EyeOff, KeyRound } from 'lucide-react';
@@ -24,6 +24,15 @@ function LoginForm() {
 
   const [mfaStep, setMfaStep] = useState(false);
   const [totpCode, setTotpCode] = useState('');
+
+  useEffect(() => {
+    if (!nextPath.startsWith('/oauth/consent?')) return;
+    try {
+      const hint = sessionStorage.getItem('foundr:login-hint');
+      sessionStorage.removeItem('foundr:login-hint');
+      if (hint) window.setTimeout(() => setEmail(hint), 0);
+    } catch {}
+  }, [nextPath]);
 
   async function handlePasswordLogin(e: React.FormEvent) {
     e.preventDefault();

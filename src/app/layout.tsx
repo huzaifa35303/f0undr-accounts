@@ -28,9 +28,6 @@ export const metadata: Metadata = {
   },
   description:
     'Central identity, two-step security, device management, and OAuth single sign-on across the f0undr ecosystem.',
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     type: 'website',
     siteName: 'f0undr Accounts',
