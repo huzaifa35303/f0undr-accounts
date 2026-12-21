@@ -30,7 +30,7 @@ export function AccountChooser({ children }: { children: ReactNode }) {
       try {
         const list = JSON.parse(localStorage.getItem(storageKey) || '[]');
         if (Array.isArray(list)) {
-          const emails = list.filter(value => typeof value === 'string' && value.length <= 254).slice(0, 10);
+          const emails = list.filter(value => typeof value === 'string' && value.length <= 254).slice(0, 5);
           setSaved(emails);
           setRemember(emails.includes(email));
         }
@@ -81,14 +81,14 @@ export function AccountChooser({ children }: { children: ReactNode }) {
           {active === null && !error && <p role="status">Checking sign-in…</p>}
           {active && <>
             <button disabled={busy} className={row+' w-full'} onClick={() => {
-              save((remember ? [active, ...others] : others).slice(0,10));
+              save((remember ? [active, ...others] : others).slice(0,5));
               setChosen(true);
             }}>
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent-subtle text-lg font-medium text-accent">{active[0].toUpperCase()}</span>
               <span className="min-w-0 flex-1 break-all text-sm font-medium">{displayName || active}<span className="block text-xs text-text-muted">{displayName && active + " · "}Signed in</span></span>
               <ArrowRight size={16}/>
             </button>
-            <label className="flex items-center gap-2 px-3 text-xs text-text-secondary"><input type="checkbox" checked={remember} onChange={e=>setRemember(e.target.checked)}/> Remember this email on this browser</label>
+            <label className="flex items-center gap-2 px-3 text-xs text-text-secondary"><input type="checkbox" checked={remember} onChange={e=>setRemember(e.target.checked)}/> Remember this email on this browser (up to 5)</label>
           </>}
           {others.map(email=><div key={email} className="flex items-center border-t border-border-subtle">
             <button disabled={busy} className={row+' flex-1'} onClick={()=>switchAccount(email)}><span className="break-all text-sm">{email}<span className="block text-xs text-text-muted">Sign in again</span></span></button>
