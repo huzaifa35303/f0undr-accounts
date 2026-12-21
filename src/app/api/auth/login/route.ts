@@ -1,3 +1,4 @@
+import { createClient as createIsolatedClient } from '@supabase/supabase-js';
 import { readFields } from '@/lib/requestBody';
 import { NextResponse, type NextRequest } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
@@ -76,7 +77,15 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const supabase = await createClient();
+
+    const driveCheck = request.headers.get('x-f0undr-login') === 'drive';
+    const supabase = driveCheck
+      ? createIsolatedClient(
+          process.env.NEXT_PUBLIC_SUPABASE_URL!,
+          (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)!,
+          { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }
+        )
+      : await createClient();
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -147,6 +156,27 @@ export async function POST(request: NextRequest) {
           p_max_attempts: 15,
         }),
       ]);
+    }
+
+
+    if (driveCheck) {
+      try {
+        const { data: level, error: levelError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (!data.user?.email_confirmed_at || data.user.email?.toLowerCase() !== email || !data.session) {
+          return NextResponse.json({ ok: false }, { status: 401 });
+        }
+        if (levelError || !level?.nextLevel || !level.currentLevel) {
+          return NextResponse.json({ ok: false }, { status: 503 });
+        }
+        return NextResponse.json({
+          ok: true,
+          userId: data.user.id,
+          verifiedEmail: email,
+          mfaRequired: level.nextLevel !== 'aal1' || level.currentLevel !== 'aal1',
+        }, { headers: { 'Cache-Control': 'no-store' } });
+      } finally {
+        await supabase.auth.signOut({ scope: 'local' });
+      }
     }
 
     const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
