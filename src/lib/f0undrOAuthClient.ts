@@ -51,6 +51,7 @@ export async function startF0undrOAuthLogin(config: F0undrOAuthConfig): Promise<
   crypto.getRandomValues(stateBytes);
   const state = toBase64Url(stateBytes);
 
+  sessionStorage.setItem('f0undr_flow', JSON.stringify([config.issuerUrl, config.clientId, config.redirectUri, Date.now()]));
   sessionStorage.setItem('f0undr_pkce_verifier', verifier);
   sessionStorage.setItem('f0undr_oauth_state', state);
 
@@ -82,8 +83,15 @@ export async function exchangeF0undrOAuthCode(
     throw new Error('Missing PKCE code verifier in browser session.');
   }
 
+  const [issuer, client, redirect, started] = JSON.parse(sessionStorage.getItem('f0undr_flow') || '[]');
+  sessionStorage.removeItem('f0undr_flow');
   sessionStorage.removeItem('f0undr_oauth_state');
   sessionStorage.removeItem('f0undr_pkce_verifier');
+
+  if (issuer !== config.issuerUrl || client !== config.clientId || redirect !== config.redirectUri ||
+      !Number.isFinite(started) || Date.now() - started > 600000 || Date.now() < started || !code) {
+    throw new Error('Invalid or expired login attempt.');
+  }
 
   const body = new URLSearchParams({
     grant_type: 'authorization_code',
@@ -94,14 +102,14 @@ export async function exchangeF0undrOAuthCode(
   });
 
   const res = await fetch(`${config.issuerUrl.replace(/\/$/, '')}/oauth/token`, {
+    redirect: 'error',
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: body.toString(),
   });
 
   if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Token exchange failed: ${errText}`);
+    throw new Error('Token exchange failed.');
   }
 
   return (await res.json()) as F0undrTokenResponse;
@@ -112,11 +120,12 @@ export async function fetchF0undrUserInfo(
   accessToken: string
 ): Promise<F0undrUserInfo> {
   const res = await fetch(`${issuerUrl.replace(/\/$/, '')}/oauth/userinfo`, {
+    redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(10000),
     headers: { Authorization: `Bearer ${accessToken}` },
   });
 
   if (!res.ok) {
-    throw new Error('Failed to fetch f0undr UserInfo.');
+    throw Object.assign(new Error('Failed to fetch f0undr UserInfo.'), { status: res.status });
   }
 
   return (await res.json()) as F0undrUserInfo;

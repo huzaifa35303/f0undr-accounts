@@ -85,3 +85,13 @@ Open `http://localhost:3005`.
 2. Enter your app's name (e.g., `f0undr Store`, `f0undr Order`, `f0undr AI`) and its callback URL (e.g., `https://store.f0undrteam.site/auth/f0undr/callback`).
 3. Use `Public` (PKCE) for SPAs/mobile apps, or `Confidential` for server backends.
 4. Copy `src/lib/f0undrOAuthClient.ts` and `src/components/SignInWithF0undrButton.tsx` into your new app (or inspect `/oauth/demo` for endpoints).
+
+## Workspace browser clients
+
+Register a separate public PKCE client for each deployment. Use its exact origin plus /foundr-account.html as the redirect URL. From this directory run the following with real public settings for each sibling folder (Main Web, Creator Ai, f0undr-store, f0undr-order, f0undr Ai).
+
+    node configure-client.mjs "Main Web" https://PROJECT.supabase.co/auth/v1 PUBLIC_CLIENT_ID
+
+The command writes public files. Never supply a secret. Rebuild each client and allow HTTPS connections to the issuer under its content security policy. Blank configuration leaves the profile link available. Drive uses its existing server callback /api/auth/f0undr and requires FOUNDR_ISSUER, FOUNDR_CLIENT_ID, DRIVE_FLOW_SECRET and NEXT_PUBLIC_APP_URL.
+
+Test sign-in, consent denial, callback return, reload and tab sign-out. Check the grant in Accounts and revoke it there. Tab sign-out clears local identity only. Access tokens are visible to scripts on the app origin until expiry or removal. Review third-party scripts and database access policies before enabling. The browser display cannot authorize server data or admin operations.

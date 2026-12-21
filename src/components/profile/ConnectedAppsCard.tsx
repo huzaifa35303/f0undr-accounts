@@ -24,7 +24,8 @@ export function ConnectedAppsCard() {
         const supabase = createClient();
         const { data, error: grantsErr } = await supabase.auth.oauth.listGrants();
         if (!active) return;
-        if (!grantsErr && Array.isArray(data)) {
+        if (grantsErr || !Array.isArray(data)) throw new Error();
+        {
           setGrants(
             data.map((g) => ({
               clientId: g.client.id,
@@ -35,6 +36,7 @@ export function ConnectedAppsCard() {
           );
         }
       } catch {
+        if (active) setError("Could not load connected apps. Reload to retry.");
       } finally {
         if (active) setLoading(false);
       }
@@ -81,7 +83,7 @@ export function ConnectedAppsCard() {
 
       {loading ? (
         <p className="text-sm text-text-muted">Checking authorized apps...</p>
-      ) : grants.length === 0 ? (
+      ) : error && !grants.length ? null : grants.length === 0 ? (
         <p className="text-sm text-text-muted">
           No ecosystem apps have active OAuth access yet
         </p>
