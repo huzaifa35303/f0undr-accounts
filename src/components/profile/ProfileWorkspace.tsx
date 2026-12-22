@@ -39,6 +39,8 @@ export function ProfileWorkspace({
   initialSessions,
   currentSessionId,
 }: ProfileWorkspaceProps) {
+  const [sessions, setSessions] = useState(initialSessions);
+  const [savedName, setSavedName] = useState(displayName);
   const [hasVerifiedMfa, setHasVerifiedMfa] = useState(
     initialFactors.some((f) => f.status === 'verified')
   );
@@ -52,13 +54,14 @@ export function ProfileWorkspace({
         <Appearance/>
       </nav>
       <div className="settings-sections min-w-0 space-y-6">
-        <Overview name={displayName} email={email} created={created} verified={emailVerified} secure={hasVerifiedMfa} sessions={initialSessions}/>
+        <Overview name={savedName} email={email} created={created} verified={emailVerified} secure={hasVerifiedMfa} sessions={sessions}/>
         <div id="profile">
           <ProfileIdentityCard
             userId={userId}
             email={email}
             emailVerified={emailVerified}
             initialDisplayName={displayName}
+            onNameSaved={setSavedName}
             initialAvatarUrl={avatarUrl}
           />
         </div>
@@ -76,7 +79,8 @@ export function ProfileWorkspace({
 
         <div id="devices">
           <DevicesCard
-            initialSessions={initialSessions}
+            sessions={sessions}
+            setSessions={setSessions}
             currentSessionId={currentSessionId}
           />
         </div>

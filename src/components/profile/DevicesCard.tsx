@@ -15,12 +15,12 @@ export interface DeviceSession {
 }
 
 interface DevicesCardProps {
-  initialSessions: DeviceSession[];
+  sessions: DeviceSession[];
+  setSessions: React.Dispatch<React.SetStateAction<DeviceSession[]>>;
   currentSessionId: string | null;
 }
 
-export function DevicesCard({ initialSessions, currentSessionId }: DevicesCardProps) {
-  const [sessions, setSessions] = useState<DeviceSession[]>(initialSessions);
+export function DevicesCard({ sessions, setSessions, currentSessionId }: DevicesCardProps) {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [revokingOthers, setRevokingOthers] = useState(false);
   const [status, setStatus] = useState<string | null>(null);

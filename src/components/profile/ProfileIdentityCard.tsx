@@ -5,6 +5,7 @@ import { Camera, Check, Trash2, User } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
 interface ProfileIdentityCardProps {
+  onNameSaved: (name: string) => void;
   userId: string;
   email: string;
   emailVerified: boolean;
@@ -13,6 +14,7 @@ interface ProfileIdentityCardProps {
 }
 
 export function ProfileIdentityCard({
+  onNameSaved,
   userId,
   email,
   emailVerified,
@@ -59,6 +61,7 @@ export function ProfileIdentityCard({
       if (updateErr) {
         setError(updateErr.message);
       } else {
+        onNameSaved(trimmed);
         setStatus('Name updated');
       }
     } catch {
