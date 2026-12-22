@@ -69,7 +69,8 @@ export function ProfileIdentityCard({
   }
 
   async function handleAvatarUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
+    let file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
     setError(null);
     setStatus(null);
@@ -86,7 +87,18 @@ export function ProfileIdentityCard({
     setUploading(true);
     try {
       const supabase = createClient();
-      const ext = file.name.split('.').pop()?.toLowerCase() || 'png';
+      const bitmap = await createImageBitmap(file);
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = Math.min(512,bitmap.width,bitmap.height);
+      const size = Math.min(bitmap.width,bitmap.height);
+      const context = canvas.getContext('2d');
+      if (!context) throw Error();
+      context.drawImage(bitmap,(bitmap.width-size)/2,(bitmap.height-size)/2,size,size,0,0,canvas.width,canvas.height);
+      bitmap.close();
+      const blob = await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,'image/png'));
+      if (!blob) throw Error();
+      file = new File([blob], 'avatar.png', {type:'image/png'});
+      const ext = 'png';
       const fileName = `avatar-${Date.now()}.${ext}`;
       const path = `${userId}/${fileName}`;
 
@@ -188,7 +200,7 @@ export function ProfileIdentityCard({
           <div className="flex flex-wrap items-center gap-2">
             <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-border-strong bg-bg-hover px-3 text-xs font-medium text-text-primary hover:border-text-muted transition-standard">
               <Camera size={16} strokeWidth={1.5} className="text-text-secondary" aria-hidden="true" />
-              <span>{uploading ? 'Uploading...' : 'Change photo'}</span>
+              <span>{uploading ? 'Uploading...' : 'Change photo (center crop)'}</span>
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"

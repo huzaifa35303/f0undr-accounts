@@ -23,6 +23,10 @@ function escapeHtml(value: string) {
 }
 
 export function renderMail(name: string, values: Record<string, string>) {
+  if(name === "backup" && /^\d{6}$/.test(values.Token||""))return {
+    subject: "Verify your backup email for f0undr Accounts",
+    html: '<div style="max-width:460px;margin:auto;padding:28px;font:15px/1.6 Arial,sans-serif;border:1px solid #ddd;border-radius:16px"><strong>f0undr Accounts</strong><h2>Verify your backup email</h2><p>Enter this code in account settings within 10 minutes.</p><p style="font-size:30px;letter-spacing:5px">'+values.Token+'</p><p>Never share this code. If you did not request it, ignore this email.</p></div>'
+  };
   const entries = templates as Record<string, unknown>;
   const subject = entries['mailer_subjects_' + name];
   const template = entries['mailer_templates_' + name + '_content'];

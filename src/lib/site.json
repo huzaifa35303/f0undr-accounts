@@ -74,6 +74,7 @@
     ]
   ],
   "extra": [
+    "status",
     "login",
     "signup",
     "forgot-password",

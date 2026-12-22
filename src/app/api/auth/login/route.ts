@@ -1,4 +1,5 @@
 import { createClient as createIsolatedClient } from '@supabase/supabase-js';
+import { securityNotice } from '@/lib/securityNotice';
 import { readFields } from '@/lib/requestBody';
 import { NextResponse, type NextRequest } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
@@ -184,11 +185,15 @@ export async function POST(request: NextRequest) {
       aal && aal.nextLevel === 'aal2' && aal.currentLevel !== 'aal2'
     );
 
-    return NextResponse.json({
+    const response = NextResponse.json({
       ok: true,
       mfaRequired,
       userId: data.user?.id ?? null,
     });
+    if (data.user?.email_confirmed_at && data.user.email && !mfaRequired) {
+      securityNotice(request,response,data.user.email,data.user.id);
+    }
+    return response;
   } catch (err) {
     const message =
       err instanceof Error && /Missing NEXT_PUBLIC_SUPABASE/i.test(err.message)

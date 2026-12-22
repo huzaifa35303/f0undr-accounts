@@ -18,6 +18,7 @@ export function Footer() {
           <Link href="/privacy" className="hover:text-text-primary transition-standard">
             Privacy
           </Link>
+          <Link href="/status" className="hover:underline">Status</Link>
           <Link href="/terms" className="hover:text-text-primary transition-standard">
             Terms
           </Link>

@@ -53,6 +53,7 @@ export default function RootLayout({
       className={`dark ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
+      <head><script dangerouslySetInnerHTML={{__html:"try{document.documentElement.dataset.theme=localStorage.getItem('accounts-theme')||'dark'}catch{}"}}/></head>
       <body
         suppressHydrationWarning
         className="flex min-h-screen flex-col bg-bg text-text-primary antialiased selection:bg-accent-subtle selection:text-accent"

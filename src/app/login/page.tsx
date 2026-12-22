@@ -1,5 +1,6 @@
 'use client';
 
+import { PasskeyButton } from '@/components/ProviderOptions';
 import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -134,6 +135,10 @@ function LoginForm() {
             </div>
 
             <GoogleAuthButton nextPath={nextPath} />
+            <PasskeyButton onLogin={mfa=>{
+              if (mfa) setMfaStep(true);
+              else {router.push(nextPath);router.refresh()}
+            }}/>
 
             <div className="relative flex items-center py-1">
               <div className="flex-grow border-t border-border-subtle" />

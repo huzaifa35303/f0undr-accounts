@@ -137,7 +137,7 @@ export function DevicesCard({ initialSessions, currentSessionId }: DevicesCardPr
                       </span>
                     </div>
                     <p className="text-xs text-text-muted tabular-nums">
-                      IP <span className="font-mono">{session.ip}</span> · Active{' '}
+                      Signed in {new Date(session.created_at).toLocaleString()} · IP <span className="font-mono">{session.ip}</span> · Active{' '}
                       {new Date(session.updated_at || session.created_at).toLocaleString()}
                     </p>
                   </div>

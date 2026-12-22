@@ -1,5 +1,6 @@
 'use client';
 
+import { useProviders } from './ProviderOptions';
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
@@ -14,6 +15,9 @@ export function GoogleAuthButton({
 }: GoogleAuthButtonProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const { google } = useProviders();
+  if (!google) return null;
 
   async function handleGoogleLogin() {
     setError(null);

@@ -59,6 +59,9 @@ export default async function ProfilePage() {
         </div>
 
         <ProfileWorkspace
+          backup={typeof user.app_metadata?.backup_contact==="string"?user.app_metadata.backup_contact:""}
+          subscribed={user.user_metadata?.product_updates===true}
+          created={user.created_at}
           userId={user.id}
           email={user.email ?? ''}
           emailVerified={Boolean(user.email_confirmed_at)}

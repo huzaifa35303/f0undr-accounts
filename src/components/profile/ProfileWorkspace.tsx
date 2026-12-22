@@ -1,5 +1,8 @@
 'use client';
 
+import { Preferences } from './Preferences';
+import { Overview } from './Overview';
+import { Appearance } from '../Appearance';
 import { useState } from 'react';
 import { ProfileIdentityCard } from './ProfileIdentityCard';
 import { ChangePasswordCard } from './ChangePasswordCard';
@@ -9,6 +12,9 @@ import { ConnectedAppsCard } from './ConnectedAppsCard';
 import { DeleteAccountCard } from './DeleteAccountCard';
 
 interface ProfileWorkspaceProps {
+  backup: string;
+  subscribed: boolean;
+  created: string;
   userId: string;
   email: string;
   emailVerified: boolean;
@@ -21,6 +27,8 @@ interface ProfileWorkspaceProps {
 }
 
 export function ProfileWorkspace({
+  backup, subscribed,
+  created,
   userId,
   email,
   emailVerified,
@@ -38,11 +46,13 @@ export function ProfileWorkspace({
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[210px_minmax(0,1fr)]">
       <nav aria-label="Settings sections" className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-text-secondary lg:sticky lg:top-24 lg:flex-col">
-        {Object.entries({ profile: 'Profile', password: 'Password', verification: 'Two-step verification', devices: 'Devices', apps: 'Connected apps', delete: 'Delete account' }).map(([id, title]) => (
+        {Object.entries({ overview: 'Overview', profile: 'Profile', password: 'Password', verification: 'Two-step verification', devices: 'Devices', preferences: 'Contact and updates', apps: 'Connected apps', delete: 'Delete account' }).map(([id, title]) => (
           <a key={id} href={'#' + id} className="hover:text-accent">{title}</a>
         ))}
+        <Appearance/>
       </nav>
       <div className="settings-sections min-w-0 space-y-6">
+        <Overview name={displayName} email={email} created={created} verified={emailVerified} secure={hasVerifiedMfa} sessions={initialSessions}/>
         <div id="profile">
           <ProfileIdentityCard
             userId={userId}
@@ -71,6 +81,7 @@ export function ProfileWorkspace({
           />
         </div>
 
+        <Preferences contact={backup} subscribed={subscribed}/>
         <div id="apps">
           <ConnectedAppsCard />
         </div>
